@@ -1,4 +1,4 @@
-const CACHE_NAME = 'service-report-colleague-cache-v1';
+const CACHE_NAME = 'service-report-colleague-cache-v2';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './assets/html2canvas.min.js', './assets/jspdf.umd.min.js',

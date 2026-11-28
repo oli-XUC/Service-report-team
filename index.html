@@ -1949,30 +1949,18 @@
         if (trouble) trouble.checked = true;
       }
 
+      let companyHistoryMemory = [];
+
       function readCompanyHistory() {
-        try {
-          const parsed = JSON.parse(localStorage.getItem(COMPANY_HISTORY_KEY) || '[]');
-          if (!Array.isArray(parsed)) return [];
-          return parsed
-            .filter(item => item && typeof item.name === 'string' && item.name.trim())
-            .map(item => ({
-              name: item.name.trim(),
-              address: String(item.address || '').trim(),
-              usedAt: Number(item.usedAt) || 0
-            }))
-            .sort((a, b) => b.usedAt - a.usedAt);
-        } catch (error) {
-          console.warn('Company history read failed', error);
-          return [];
-        }
+        return companyHistoryMemory
+          .map(item => ({ ...item }))
+          .sort((a, b) => b.usedAt - a.usedAt);
       }
 
       function writeCompanyHistory(items) {
-        try {
-          localStorage.setItem(COMPANY_HISTORY_KEY, JSON.stringify(items.slice(0, COMPANY_HISTORY_LIMIT)));
-        } catch (error) {
-          console.warn('Company history write failed', error);
-        }
+        companyHistoryMemory = (Array.isArray(items) ? items : [])
+          .slice(0, COMPANY_HISTORY_LIMIT)
+          .map(item => ({ ...item }));
       }
 
       function rememberCompanyHistory(name = companyField?.value, address = addressField?.value) {
@@ -3105,13 +3093,8 @@
       }
 
       function saveLocalState({ quiet = true } = {}) {
+        // 同事版不持久化任何报告内容。数据仅存在当前打开页面的内存中。
         if (restoringLocalState) return;
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(collectLocalState()));
-          if (!quiet) locationStatus.textContent = '报告数据、客户签字和公司签字已保存在当前设备。';
-        } catch (error) {
-          locationStatus.textContent = `本机自动保存失败：${error.message}`;
-        }
       }
 
       function scheduleLocalSave() {
@@ -3206,31 +3189,24 @@
           restoringLocalState = false;
         }
         rememberCompanyHistory(companyField.value, addressField.value);
-        saveLocalState();
         const dateText = state.savedAt ? new Date(state.savedAt).toLocaleString('zh-CN') : '未知时间';
-        locationStatus.textContent = imported ? `备份已导入；原保存时间：${dateText}` : `已恢复当前设备上 ${dateText} 保存的报告。`;
+        locationStatus.textContent = imported ? `备份已导入；原保存时间：${dateText}` : '';
         renderMobileEditor();
       }
 
       function restoreLocalState() {
-        const stored = localStorage.getItem(STORAGE_KEY);
-        if (!stored) {
-          applyReportDefaults();
-          saveLocalState();
-          refreshDailyLayout();
-          locationStatus.textContent = '已载入新报告默认值；HTTPS · PWA · OFFLINE READY。';
-          return false;
-        }
+        // 每次重新打开同事版都从空白报告开始，避免同一设备上看到上一位使用者的数据。
         try {
-          applyLocalState(JSON.parse(stored));
-          return true;
-        } catch (error) {
-          console.warn('Local report restore failed', error);
-          applyReportDefaults();
-          refreshDailyLayout();
-          locationStatus.textContent = '未能恢复旧数据；当前报告仍可正常填写。';
-          return false;
-        }
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(COMPANY_HISTORY_KEY);
+          sessionStorage.removeItem(STORAGE_KEY);
+          sessionStorage.removeItem(COMPANY_HISTORY_KEY);
+        } catch (error) {}
+        companyHistoryMemory = [];
+        applyReportDefaults();
+        refreshDailyLayout();
+        locationStatus.textContent = '';
+        return false;
       }
 
       function exportLocalBackup() {
@@ -3291,8 +3267,13 @@
         }
 
         // 用一份“空白报告状态”替换旧缓存，防止返回页面时旧数据再次恢复。
-        localStorage.removeItem(STORAGE_KEY);
-        saveLocalState();
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(COMPANY_HISTORY_KEY);
+          sessionStorage.removeItem(STORAGE_KEY);
+          sessionStorage.removeItem(COMPANY_HISTORY_KEY);
+        } catch (error) {}
+        companyHistoryMemory = [];
         renderMobileEditor();
         syncMobileControlsFromReport();
         refreshCompanySuggestionDatalist();
@@ -3550,7 +3531,6 @@
         installPanel.hidden = true;
         locationStatus.textContent = '应用已安装，可从主屏幕全屏打开并离线填写报告。';
       });
-      window.addEventListener('beforeunload', () => saveLocalState());
 
       function withTimeout(promise, milliseconds, message) {
         let timer;
@@ -3945,25 +3925,9 @@
         locationStatus.textContent = 'PDF 导出完成或已取消。地址与表格内容仍保留在当前页面。';
       });
 
-      window.addEventListener('pagehide', () => {
-        rememberCompanyHistory(companyField.value, addressField.value);
-        saveLocalState();
-      });
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') saveLocalState();
-      });
-      window.addEventListener('pageshow', event => {
-        if (!event.persisted) return;
-        const stored = localStorage.getItem(STORAGE_KEY);
-        if (!stored) return;
-        try {
-          applyLocalState(JSON.parse(stored));
-          syncMobileControlsFromReport();
-          locationStatus.textContent = '已恢复返回 PDF 前保存的报告数据。';
-        } catch (error) {
-          console.warn('Back-forward report restore failed', error);
-        }
-      });
+      window.addEventListener('pagehide', () => {});
+      document.addEventListener('visibilitychange', () => {});
+      window.addEventListener('pageshow', () => {});
 
       updateBasePdfMeta();
       restoreLocalState();
@@ -3971,7 +3935,7 @@
       renderMobileEditor();
 
       const isCodespacesDev = location.hostname.endsWith('.app.github.dev');
-      const APP_BUILD = 'COLLEAGUE-1';
+      const APP_BUILD = 'COLLEAGUE-2';
       const APP_BUILD_KEY = 'service-report-colleague-app-build';
 
       async function refreshAppCacheForNewBuild() {
@@ -4017,7 +3981,7 @@
         });
       } else if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./service-worker.js?v=1', { updateViaCache: 'none' })
+          navigator.serviceWorker.register('./service-worker.js?v=2', { updateViaCache: 'none' })
             .then(() => navigator.serviceWorker.ready)
             .then(() => { offlineBadge.textContent = 'GITHUB · HTTPS · OFFLINE READY · C1'; })
             .catch(() => {
