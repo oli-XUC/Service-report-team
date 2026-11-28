@@ -1,6 +1,7 @@
 {
+  "id": "./colleague-service-report",
   "name": "售后服务工作时间表/报告 - 同事版",
-  "short_name": "服务报告",
+  "short_name": "服务报告-同事版",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -16,6 +17,12 @@
       "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

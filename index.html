@@ -3541,24 +3541,9 @@
       }
 
       async function publishGeneratedPdf(blob, fileName) {
+        // 同事版的生成 PDF 只保存在当前页面内存中，不写入 Cache Storage。
         const blobUrl = URL.createObjectURL(blob);
-        if (!('caches' in window) || location.protocol === 'file:') return { pdfUrl: blobUrl, blobUrl, cached: false };
-        try {
-          const cache = await caches.open('service-report-generated-pdf-v1');
-          const previous = await cache.keys();
-          await Promise.all(previous.map(request => cache.delete(request)));
-          const pdfUrl = new URL(`./generated-service-report-${Date.now()}.pdf`, location.href).href;
-          const headers = new Headers({
-            'Content-Type': 'application/pdf',
-            'Content-Disposition': `inline; filename*=UTF-8''${encodeURIComponent(fileName)}`,
-            'Cache-Control': 'private, max-age=86400'
-          });
-          await cache.put(pdfUrl, new Response(blob, { status: 200, headers }));
-          return { pdfUrl, blobUrl, cached: true };
-        } catch (error) {
-          console.warn('Generated PDF cache unavailable', error);
-          return { pdfUrl: blobUrl, blobUrl, cached: false };
-        }
+        return { pdfUrl: blobUrl, blobUrl, cached: false };
       }
 
       function safePdfFilePart(value, fallback = '') {
@@ -3935,7 +3920,7 @@
       renderMobileEditor();
 
       const isCodespacesDev = location.hostname.endsWith('.app.github.dev');
-      const APP_BUILD = 'COLLEAGUE-2';
+      const APP_BUILD = 'COLLEAGUE-3';
       const APP_BUILD_KEY = 'service-report-colleague-app-build';
 
       async function refreshAppCacheForNewBuild() {
@@ -3945,11 +3930,15 @@
         try {
           if ('caches' in window) {
             const cacheNames = await caches.keys();
-            await Promise.all(cacheNames.map(name => caches.delete(name)));
+            const ownCaches = cacheNames.filter(name => name.startsWith('service-report-colleague-'));
+            await Promise.all(ownCaches.map(name => caches.delete(name)));
           }
           if ('serviceWorker' in navigator) {
             const registrations = await navigator.serviceWorker.getRegistrations();
-            await Promise.all(registrations.map(registration => registration.unregister()));
+            const ownScope = new URL('./', location.href).href;
+            await Promise.all(registrations
+              .filter(registration => registration.scope === ownScope)
+              .map(registration => registration.unregister()));
           }
         } catch (error) {
           console.warn('Build cache refresh failed', error);
@@ -3967,12 +3956,13 @@
         window.addEventListener('load', async () => {
           if ('serviceWorker' in navigator) {
             const registrations = await navigator.serviceWorker.getRegistrations();
-            await Promise.all(registrations.map(reg => reg.unregister()));
+            const ownScope = new URL('./', location.href).href;
+            await Promise.all(registrations.filter(reg => reg.scope === ownScope).map(reg => reg.unregister()));
           }
 
           if ('caches' in window) {
             const cacheNames = await caches.keys();
-            await Promise.all(cacheNames.map(name => caches.delete(name)));
+            await Promise.all(cacheNames.filter(name => name.startsWith('service-report-colleague-')).map(name => caches.delete(name)));
           }
 
           offlineBadge.textContent = 'DEV · CACHE OFF';
@@ -3981,7 +3971,7 @@
         });
       } else if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./service-worker.js?v=2', { updateViaCache: 'none' })
+          navigator.serviceWorker.register('./service-worker.js?v=3', { updateViaCache: 'none' })
             .then(() => navigator.serviceWorker.ready)
             .then(() => { offlineBadge.textContent = 'GITHUB · HTTPS · OFFLINE READY · C1'; })
             .catch(() => {
