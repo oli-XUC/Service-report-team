@@ -1,0 +1,4033 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#c91d23">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="服务报告-同事版">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+  <title>售后服务工作时间表/报告 - 同事版</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #000;
+      --paper: #fff;
+      --ui-red: #c91d23;
+      --ui-dark: #202124;
+      --ui-line: #dadce0;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; min-height: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+    body {
+      background: #eef0f2;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      min-height: 58px;
+      padding: 9px 16px;
+      color: #fff;
+      background: rgba(32, 33, 36, .96);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+    }
+
+    .toolbar button {
+      appearance: none;
+      border: 0;
+      border-radius: 6px;
+      padding: 9px 18px;
+      color: #fff;
+      background: var(--ui-red);
+      font: 600 14px/1 "Microsoft YaHei", sans-serif;
+      cursor: pointer;
+    }
+
+    .toolbar button:hover { background: #a9161b; }
+
+    .toolbar button.secondary {
+      border: 1px solid #74777c;
+      padding: 8px 14px;
+      color: #f1f3f4;
+      background: #3c4043;
+    }
+
+    .toolbar button.secondary:hover { background: #4b4f52; }
+
+    .toolbar-note {
+      flex: 1 1 360px;
+      max-width: 620px;
+      color: #e8eaed;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .toolbar-note a { color: #a8c7fa; }
+
+    .private-badge {
+      flex: 0 0 auto;
+      border: 1px solid rgba(138, 225, 175, .75);
+      border-radius: 999px;
+      padding: 5px 9px;
+      color: #b7f7d0;
+      background: rgba(14, 108, 71, .28);
+      font: 700 10px/1 "Microsoft YaHei", sans-serif;
+      letter-spacing: .4px;
+      white-space: nowrap;
+    }
+
+    .stage {
+      display: flex;
+      justify-content: center;
+      padding: 22px 16px 40px;
+    }
+
+    .sheet {
+      position: relative;
+      flex: 0 0 auto;
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: 0 5px 28px rgba(0, 0, 0, .16);
+    }
+
+    .report-title {
+      position: absolute;
+      top: 8.06mm;
+      left: 17.52mm;
+      width: 91mm;
+      height: 8.94mm;
+      margin: 0;
+      font: 700 14pt/8.94mm "Microsoft YaHei", "微软雅黑", sans-serif;
+      white-space: nowrap;
+    }
+
+    .english-title {
+      position: absolute;
+      top: 17.00mm;
+      left: 17.52mm;
+      margin: 0;
+      font: 700 12pt/1 "Times New Roman", serif;
+      letter-spacing: 0;
+    }
+
+    .english-title span { display: block; }
+    .english-title span:first-child { line-height: 4.71mm; }
+    .english-title span:last-child { line-height: 5.08mm; }
+
+    .brand-logo {
+      position: absolute;
+      top: 8.23mm;
+      left: 117.77mm;
+      width: 75.57mm;
+      height: 17.23mm;
+      object-fit: fill;
+    }
+
+    .header-image {
+      position: absolute;
+      top: 4.65mm;
+      left: 16.77mm;
+      width: 178.36mm;
+      height: 21.56mm;
+      object-fit: fill;
+    }
+
+    .table-wrap {
+      position: absolute;
+      top: 26.75mm;
+      left: 16.77mm;
+      width: 178.36mm;
+      height: 224.42mm;
+    }
+
+    table.report-table {
+      width: 178.36mm;
+      height: 224.42mm;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border: .466mm solid #000;
+      color: var(--ink);
+      font-family: Arial, "Microsoft YaHei", "微软雅黑", sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.03;
+    }
+
+    .report-table col:nth-child(1) { width: 33.16mm; }
+    .report-table col:nth-child(2) { width: 17.85mm; }
+    .report-table col:nth-child(3) { width: 9.74mm; }
+    .report-table col:nth-child(4) { width: 17.57mm; }
+    .report-table col:nth-child(5) { width: 14.98mm; }
+    .report-table col:nth-child(6) { width: 12.40mm; }
+    .report-table col:nth-child(7) { width: 15.17mm; }
+    .report-table col:nth-child(8) { width: 26.30mm; }
+    .report-table col:nth-child(9) { width: 31.19mm; }
+
+    .report-table tr { overflow: hidden; }
+    .report-table tr.r1 { height: 8.03mm; }
+    .report-table tr.r2 { height: 7.99mm; }
+    .report-table tr.r3 { height: 7.73mm; }
+    .report-table tr.r4 { height: 7.80mm; }
+    .report-table tr.r5 { height: 10.64mm; }
+    .report-table tr.r6 { height: 7.81mm; }
+    .report-table tr.r7 { height: 8.50mm; }
+    .report-table tr.r8 { height: 8.50mm; }
+    .report-table tr.r9 { height: 17.00mm; }
+    .report-table tr.r10 { height: 10.60mm; }
+    .report-table tr.r11 { height: 8.03mm; }
+    .report-table tr.r12 { height: 7.97mm; }
+    .report-table tr.r13 { height: 12.00mm; }
+    .report-table tr.daily { height: 6.58mm; }
+    .report-table tr.r20 { height: 34.66mm; }
+    .report-table tr.r21 { height: 27.69mm; }
+
+    .report-table td {
+      position: relative;
+      height: inherit;
+      padding: .55mm 1.05mm;
+      overflow: hidden;
+      vertical-align: middle;
+      border: .173mm solid #000;
+      background: #fff;
+    }
+
+    .report-table td.label {
+      padding-left: 1.88mm;
+      font-size: 10.5pt;
+    }
+
+    .report-table td.center {
+      padding-left: .55mm;
+      padding-right: .55mm;
+      text-align: center;
+    }
+
+    .report-table td.compact-label { font-size: 9pt; }
+
+    .inline-label {
+      padding-left: .75mm !important;
+      padding-right: .45mm !important;
+      font-size: 8.2pt !important;
+      white-space: nowrap;
+    }
+
+    .reference-label {
+      padding-left: .75mm !important;
+      font-size: 8.8pt !important;
+      white-space: nowrap;
+    }
+
+    .lined-field::before,
+    .lined-field::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      left: 0;
+      right: 0;
+      height: .073mm;
+      background: #000;
+      pointer-events: none;
+    }
+
+    .lined-field::before { top: 33.333%; }
+    .lined-field::after { top: 66.666%; }
+    .lined-field .field { position: relative; z-index: 1; }
+
+    .stacked {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .45mm;
+      text-align: center;
+    }
+
+    .field-cell { padding: 0 !important; }
+
+    input.field,
+    select.field,
+    textarea.field {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      outline: 0;
+      padding: .4mm 1.15mm;
+      color: #000;
+      background: transparent;
+      font: 9pt/1.1 "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+      box-shadow: none;
+    }
+
+
+    input.field:focus,
+    select.field:focus,
+    textarea.field:focus {
+      box-shadow: inset 0 0 0 1.2px #1a73e8;
+      background: #f7fbff;
+    }
+
+    input.field::placeholder,
+    textarea.field::placeholder { color: #8a8a8a; }
+
+    select.field {
+      appearance: auto;
+      cursor: pointer;
+      padding-left: .65mm;
+      padding-right: .4mm;
+      font-size: 7.7pt;
+    }
+
+    .with-action { padding-right: 17mm !important; }
+
+    .cell-action {
+      position: absolute;
+      top: 50%;
+      right: 1.2mm;
+      z-index: 3;
+      transform: translateY(-50%);
+      border: 1px solid #b7b7b7;
+      border-radius: 3px;
+      padding: 2px 5px;
+      color: #333;
+      background: #f7f7f7;
+      font: 10px/1.15 "Microsoft YaHei", sans-serif;
+      cursor: pointer;
+    }
+
+    .three-entry-cell {
+      position: relative;
+      padding: 0 !important;
+      overflow: hidden;
+    }
+
+    .three-entry-cell.lined-field::before,
+    .three-entry-cell.lined-field::after {
+      display: none;
+    }
+
+    .three-entry-row {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 33.333%;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .three-entry-row:nth-child(1) { top: 0; border-bottom: .173mm solid #000; }
+    .three-entry-row:nth-child(2) { top: 33.333%; border-bottom: .173mm solid #000; }
+    .three-entry-row:nth-child(3) { top: 66.666%; }
+
+    .three-entry-row .field {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      top: 0 !important;
+      margin: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      line-height: normal !important;
+      transform: translateY(-0.15mm);
+    }
+
+    .three-entry-row .with-action {
+      padding-left: 1.15mm !important;
+      padding-right: 17mm !important;
+    }
+
+    .machine-type-cell .three-entry-row .field,
+    .serial-number-cell .three-entry-row .field {
+      line-height: normal !important;
+    }
+
+    .cell-action:hover { background: #ececec; }
+
+    .inline-field {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+    }
+
+    .field-prefix {
+      flex: 0 0 auto;
+      padding-left: 1.15mm;
+      font-size: 8.6pt;
+      white-space: nowrap;
+    }
+
+    .inline-field .field {
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+      padding-left: .7mm;
+    }
+
+    .service-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(6, minmax(0, 1fr));
+      align-content: center;
+      gap: .2mm;
+      width: 100%;
+      height: 100%;
+      padding: .2mm 0;
+      font-size: 7.15pt;
+      line-height: 1;
+    }
+
+    .service-options label {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .service-options input {
+      width: 3.1mm;
+      height: 3.1mm;
+      margin: 0 .75mm 0 0;
+      accent-color: #000;
+    }
+
+    .service-options .wide { grid-column: auto; }
+
+    .signature-header-small {
+      font: 5.1pt/1.05 "Times New Roman", serif;
+      white-space: nowrap;
+    }
+
+    .compact-suggestions {
+      position: fixed;
+      z-index: 260;
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid #aeb4ba;
+      border-radius: 4px;
+      background: #fff;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .2);
+    }
+
+    .compact-suggestions[hidden] { display: none; }
+
+    .compact-suggestions button {
+      display: block;
+      width: 100%;
+      border: 0;
+      padding: 4px 9px;
+      text-align: left;
+      color: #202124;
+      background: #fff;
+      font: 12px/1.1 Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .compact-suggestions button:hover,
+    .compact-suggestions button:focus { outline: 0; background: #edf3fb; }
+
+    .calendar-picker {
+      position: fixed;
+      z-index: 285;
+      overflow: hidden;
+      border: 1px solid #c7ccd1;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, .24);
+      color: #17191b;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    .calendar-picker[hidden] { display: none; }
+
+    .calendar-month-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid #e5e7ea;
+      background: #fafafa;
+    }
+
+    .calendar-month-tabs button {
+      min-height: 44px;
+      border: 0;
+      border-right: 1px solid #eceef0;
+      padding: 8px 5px;
+      color: #4b5055;
+      background: transparent;
+      font: 700 15px/1.1 inherit;
+      cursor: pointer;
+    }
+
+    .calendar-month-tabs button:last-child { border-right: 0; }
+    .calendar-month-tabs button.active { color: var(--ui-red); background: #fff; }
+
+    .calendar-weekdays,
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .calendar-weekdays {
+      padding: 7px 5px 4px;
+      color: #7a8086;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .calendar-weekdays span { padding: 2px 0; }
+    .calendar-weekdays .weekend { color: #a1a5aa; }
+
+    .calendar-grid {
+      padding: 0 5px 7px;
+      background: #fff;
+    }
+
+    .calendar-day {
+      position: relative;
+      min-width: 0;
+      min-height: 52px;
+      border: 0;
+      border-radius: 9px;
+      padding: 5px 2px 4px;
+      color: #141618;
+      background: transparent;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .calendar-day.blank { pointer-events: none; }
+    .calendar-day.weekend { color: #8c9196; }
+    .calendar-day strong { display: block; font: 700 19px/1.05 inherit; }
+    .calendar-day small { display: block; margin-top: 3px; color: #8a9095; font: 10px/1 inherit; }
+    .calendar-day:hover,
+    .calendar-day:focus { outline: 0; background: #f1f3f5; }
+    .calendar-day.today { color: var(--ui-red); }
+    .calendar-day.today::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 3px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--ui-red);
+      transform: translateX(-50%);
+    }
+    .calendar-day.selected { color: #fff; background: var(--ui-red); }
+    .calendar-day.selected small { color: rgba(255, 255, 255, .88); }
+    .calendar-day.selected::after { background: #fff; }
+
+    .weekday {
+      text-align: center;
+      font-size: 8.2pt !important;
+    }
+
+    .daily input.field { text-align: center; font-size: 8.2pt; }
+
+    .notes-cell { padding: 0 !important; }
+
+    .notes-field {
+      resize: none;
+      padding: 2.2mm !important;
+      font-size: 9.5pt !important;
+      line-height: 1.42 !important;
+    }
+
+    .signature-cell {
+      padding: 0 !important;
+      border-top: .5pt double #000 !important;
+    }
+
+    .signature-grid {
+      display: grid;
+      grid-template-columns: 50.73% 49.27%;
+      width: 100%;
+      height: 100%;
+    }
+
+    .signature-party {
+      position: relative;
+      display: grid;
+      grid-template-rows: 4.8mm 10.8mm 3.7mm 4.7mm;
+      min-width: 0;
+      padding: 0 1.15mm 1.1mm;
+    }
+
+    .signature-party + .signature-party { border-left: 0 solid transparent; }
+
+    .party-name {
+      display: flex;
+      align-items: center;
+      font-size: 10.5pt;
+      white-space: nowrap;
+    }
+
+    .signature-entry {
+      position: relative;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .signature-entry input {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font: italic 13pt/1.1 "Segoe Script", "KaiTi", cursive;
+    }
+
+    .customer-signature-entry {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px dashed #a7abb0;
+      border-radius: 4px;
+      background: #fafafa;
+      cursor: pointer;
+    }
+
+    .signature-launch {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      padding: 0 2mm;
+      color: #5f6368;
+      background: transparent;
+      font: 8pt/1.25 "Microsoft YaHei", sans-serif;
+      cursor: pointer;
+    }
+
+    .captured-signature {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      display: block;
+      width: 30%;
+      height: 95%;
+      margin: 0;
+      transform: translate(-50%, -50%) scaleX(.78);
+      transform-origin: center center;
+      object-fit: contain;
+      image-rendering: auto;
+      filter:
+        drop-shadow(.10mm 0 0 #111)
+        drop-shadow(-.10mm 0 0 #111)
+        drop-shadow(0 .10mm 0 #111)
+        drop-shadow(0 -.10mm 0 #111);
+      pointer-events: none;
+    }
+
+    .captured-signature[hidden] { display: none; }
+
+    .signature-label {
+      display: flex;
+      align-items: center;
+      font-size: 10.5pt;
+      overflow: visible;
+    }
+
+    .signature-date-line {
+      display: flex;
+      align-items: center;
+      align-self: center;
+      min-width: 0;
+      height: 4mm;
+      font-size: 10.5pt;
+      line-height: 4mm;
+      white-space: nowrap;
+      overflow: hidden;
+      transform: none;
+    }
+
+    .signature-date-line > span:first-child {
+      flex: 0 0 auto;
+    }
+
+    .signature-date-value {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding-left: .7mm;
+      color: #000;
+      font: 8.2pt/4mm Arial, "Microsoft YaHei", sans-serif;
+      white-space: nowrap;
+    }
+
+    .office-footer {
+      position: absolute;
+      top: 267.0mm;
+      left: 6.0mm;
+      width: 198.0mm;
+      height: 20.75mm;
+      padding: 0;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .office-footer img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+    .print-date-meta,
+    .page-number {
+      position: absolute;
+      top: 290.05mm;
+      height: 3.2mm;
+      color: #000;
+      font: 7pt/1.1 Arial, "Microsoft YaHei", sans-serif;
+      white-space: nowrap;
+      z-index: 4;
+    }
+
+    .print-date-meta {
+      left: 16.77mm;
+      text-align: left;
+    }
+
+    .print-date-meta strong { font-weight: 700; }
+
+    .page-number {
+      right: 14.87mm;
+      min-width: 18mm;
+      text-align: right;
+    }
+
+    .pdf-export-host {
+      position: absolute;
+      left: -10000px;
+      top: 0;
+      width: 210mm;
+      pointer-events: none;
+      background: #fff;
+    }
+
+    .pdf-export-host .sheet {
+      display: block !important;
+      position: relative !important;
+      width: 210mm !important;
+      height: 297mm !important;
+      margin: 0 !important;
+      overflow: hidden !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+
+    .location-panel {
+      position: fixed;
+      z-index: 200;
+      top: 72px;
+      left: 50%;
+      width: min(620px, calc(100vw - 28px));
+      max-height: min(68vh, 560px);
+      transform: translateX(-50%);
+      overflow: auto;
+      border: 1px solid var(--ui-line);
+      border-radius: 9px;
+      background: #fff;
+      box-shadow: 0 12px 38px rgba(0, 0, 0, .28);
+    }
+
+    .location-panel[hidden] { display: none; }
+
+    .panel-head {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid #ececec;
+      background: #fff;
+    }
+
+    .panel-head strong { font-size: 15px; }
+
+    .panel-head button {
+      border: 0;
+      background: transparent;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .nearby-list { padding: 5px 0; }
+
+    .nearby-choice {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid #f0f0f0;
+      padding: 11px 14px;
+      text-align: left;
+      color: #202124;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .nearby-choice:hover { background: #f7f9fb; }
+    .nearby-choice b { display: block; margin-bottom: 3px; font-size: 14px; }
+    .nearby-choice span { display: block; color: #5f6368; font-size: 12px; line-height: 1.35; }
+    .panel-message { padding: 22px 14px; color: #5f6368; text-align: center; font-size: 13px; }
+
+    .nearby-entry { padding: 14px; }
+    .nearby-entry p { margin: 0 0 10px; color: #5f6368; font-size: 12px; line-height: 1.5; }
+    .nearby-entry label { display: block; margin: 9px 0 4px; font-size: 12px; font-weight: 600; }
+    .nearby-entry input {
+      width: 100%;
+      border: 1px solid #bdc1c6;
+      border-radius: 4px;
+      padding: 8px 9px;
+      font: 13px/1.25 "Microsoft YaHei", sans-serif;
+    }
+    .nearby-map-link,
+    .nearby-apply {
+      display: inline-block;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 5px;
+      padding: 8px 13px;
+      color: #fff;
+      background: var(--ui-red);
+      font: 600 13px/1.2 "Microsoft YaHei", sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nearby-apply { margin-left: 7px; background: #3c4043; }
+
+    .config-form { padding: 16px 16px 18px; }
+    .config-form label { display: block; margin-bottom: 7px; color: #202124; font-size: 13px; font-weight: 600; }
+    .config-form input {
+      box-sizing: border-box;
+      width: 100%;
+      border: 1px solid #bdc1c6;
+      border-radius: 5px;
+      padding: 9px 10px;
+      font: 13px/1.3 Consolas, monospace;
+    }
+    .config-help { margin: 9px 0 15px; color: #5f6368; font-size: 12px; line-height: 1.5; }
+    .config-help a { color: #1967d2; }
+    .config-actions { display: flex; justify-content: flex-end; gap: 9px; }
+    .config-actions button {
+      border: 1px solid #c7c7c7;
+      border-radius: 5px;
+      padding: 8px 15px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .config-actions button.primary { border-color: var(--ui-red); color: #fff; background: var(--ui-red); }
+
+    .install-content {
+      padding: 16px;
+      color: #202124;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .install-content p { margin: 0 0 10px; }
+    .install-content ol { margin: 4px 0 0; padding-left: 23px; }
+
+    .signature-pad-modal {
+      position: fixed;
+      z-index: 400;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      background: rgba(12, 14, 16, .76);
+      overscroll-behavior: contain;
+    }
+
+    .signature-pad-modal[hidden] { display: none; }
+
+    .signature-pad-card {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      width: min(1000px, 96vw);
+      height: min(700px, 86vh);
+      height: min(700px, 86dvh);
+      overflow: hidden;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, .38);
+    }
+
+    .signature-pad-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid #e3e5e8;
+    }
+
+    .signature-pad-head h2 { margin: 0; font-size: 17px; }
+    .signature-pad-head span { color: #5f6368; font-size: 12px; font-weight: 400; }
+
+    .signature-pad-close {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      color: #202124;
+      background: #f1f3f4;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .signature-canvas-wrap {
+      position: relative;
+      min-height: 260px;
+      overflow: hidden;
+      background:
+        linear-gradient(#fff, #fff) padding-box,
+        repeating-linear-gradient(0deg, transparent, transparent 47px, #eef0f2 48px) border-box;
+    }
+
+    .signature-canvas-wrap::after {
+      content: "请在此签名 / Sign here";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: #d2d5d9;
+      font: 600 clamp(18px, 4vw, 38px)/1.2 "Microsoft YaHei", sans-serif;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .signature-canvas-wrap.has-ink::after { display: none; }
+
+    #signatureCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .signature-pad-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid #e3e5e8;
+      background: #fff;
+    }
+
+    .pen-status { margin-right: auto; color: #5f6368; font-size: 12px; }
+
+    .signature-pad-actions button {
+      border: 1px solid #c4c7c5;
+      border-radius: 7px;
+      padding: 9px 16px;
+      color: #202124;
+      background: #fff;
+      font: 600 14px/1 "Microsoft YaHei", sans-serif;
+      cursor: pointer;
+    }
+
+    .signature-pad-actions button.primary {
+      border-color: var(--ui-red);
+      color: #fff;
+      background: var(--ui-red);
+    }
+
+    .pdf-ready-panel {
+      position: fixed;
+      z-index: 1200;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(12, 14, 16, .72);
+    }
+
+    .pdf-ready-panel[hidden] { display: none; }
+    .pdf-ready-card {
+      width: min(430px, 100%);
+      border-radius: 15px;
+      padding: 20px;
+      background: #fff;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, .36);
+      text-align: center;
+    }
+    .pdf-ready-card h2 { margin: 0 0 8px; font-size: 21px; }
+    .pdf-ready-card p { margin: 0 0 16px; color: #5f6368; font-size: 14px; line-height: 1.5; }
+    .pdf-ready-actions { display: grid; gap: 9px; }
+    .pdf-ready-actions button {
+      min-height: 46px;
+      border: 1px solid #b7bbc0;
+      border-radius: 9px;
+      color: #292d31;
+      background: #f7f8f9;
+      font: 600 16px/1.2 -apple-system, "Microsoft YaHei", sans-serif;
+    }
+    .pdf-ready-actions button.primary { border-color: var(--ui-red); color: #fff; background: var(--ui-red); }
+
+    .pdf-review-panel {
+      position: fixed;
+      z-index: 1250;
+      inset: 0;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr);
+      padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+      background: rgba(18, 20, 22, .94);
+    }
+
+    .pdf-review-panel[hidden] { display: none; }
+
+    .pdf-review-card {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      width: min(760px, 100%);
+      height: 100%;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #eef0f2;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, .42);
+    }
+
+    .pdf-review-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      background: #fff;
+      border-bottom: 1px solid #d8dadd;
+    }
+
+    .pdf-review-head strong { font-size: 16px; }
+    .pdf-review-head span { display: block; margin-top: 2px; color: #5f6368; font-size: 11px; font-weight: 400; }
+    .pdf-review-close {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      color: #202124;
+      background: #f1f3f4;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .pdf-review-scroll {
+      min-height: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px;
+    }
+
+    .pdf-review-hint { margin: 0 0 8px; color: #444b52; font-size: 12px; line-height: 1.45; }
+    .pdf-review-zoom-controls {
+      position: sticky;
+      z-index: 4;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: max-content;
+      max-width: 100%;
+      margin: 0 auto 8px;
+      padding: 5px 7px;
+      border: 1px solid rgba(183, 187, 192, .9);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .94);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .10);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    .pdf-review-zoom-controls button {
+      min-width: 36px;
+      height: 34px;
+      border: 1px solid #c5c8cc;
+      border-radius: 8px;
+      padding: 0 10px;
+      color: #292d31;
+      background: #f7f8f9;
+      font: 700 14px/1 -apple-system, "Microsoft YaHei", sans-serif;
+    }
+    .pdf-review-zoom-controls .zoom-value { min-width: 64px; }
+    .pdf-review-zoom-tip { color: #626970; font-size: 11px; white-space: nowrap; }
+    .pdf-review-pages {
+      display: block;
+      width: 100%;
+      max-width: none;
+      margin: 0 auto;
+      transform-origin: top left;
+    }
+
+    .pdf-review-preview {
+      display: block;
+      width: 100%;
+      max-width: none;
+      height: auto;
+      margin: 0 auto 12px;
+      background: #fff;
+      box-shadow: 0 2px 14px rgba(0, 0, 0, .16);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .pdf-review-preview:last-child { margin-bottom: 0; }
+
+    .pdf-review-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid #d8dadd;
+      background: #fff;
+    }
+
+    .pdf-review-actions button {
+      min-height: 44px;
+      border: 1px solid #b7bbc0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #292d31;
+      background: #f7f8f9;
+      font: 600 14px/1.2 -apple-system, "Microsoft YaHei", sans-serif;
+    }
+
+    .pdf-review-actions button.primary {
+      grid-column: auto;
+      border-color: var(--ui-red);
+      color: #fff;
+      background: var(--ui-red);
+    }
+
+    #generateSignedReport {
+      border-color: var(--ui-red);
+      color: #fff;
+      background: var(--ui-red);
+    }
+
+    .pdf-review-actions button:disabled {
+      opacity: .48;
+      cursor: not-allowed;
+    }
+
+    .pdf-review-sign-status {
+      padding: 8px 12px;
+      border-top: 1px solid #d8dadd;
+      background: #fff;
+      color: #34383c;
+      font-size: 12px;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    body.signature-open,
+    body.pdf-review-open { overflow: hidden; }
+
+    .mobile-editor { display: none; }
+
+    .mobile-card {
+      margin-bottom: 12px;
+      overflow: hidden;
+      border: 1px solid #d8dadd;
+      border-radius: 13px;
+      background: #fff;
+      box-shadow: 0 2px 9px rgba(0, 0, 0, .06);
+    }
+
+    .mobile-editor-head { padding: 6px 3px 14px; }
+    .mobile-editor-head h1 { margin: 0 0 4px; color: #17191b; font-size: 21px; line-height: 1.25; }
+    .mobile-editor-head p { margin: 0; color: #697077; font-size: 12px; }
+    .mobile-section-label { margin: 4px 0 5px; color: #4c5156; font-size: 12px; font-weight: 700; }
+
+    .mobile-card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0;
+      padding: 12px 14px;
+      border-bottom: 1px solid #eceef0;
+      color: #202124;
+      font-size: 16px;
+    }
+
+    .mobile-card-body { padding: 12px; }
+    .mobile-field { display: block; margin-bottom: 11px; }
+    .mobile-field:last-child { margin-bottom: 0; }
+    .mobile-field > span { display: block; margin: 0 0 5px; color: #4c5156; font-size: 12px; font-weight: 600; }
+
+    .mobile-control-wrap { position: relative; display: flex; min-width: 0; }
+
+    .mobile-control {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      border: 1px solid #b9bec4;
+      border-radius: 8px;
+      padding: 9px 11px;
+      color: #17191b;
+      background: #fff;
+      font: 16px/1.35 -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      outline: none;
+      touch-action: manipulation;
+    }
+
+    textarea.mobile-control { min-height: 190px; resize: vertical; }
+    .mobile-control:focus { border-color: var(--ui-red); box-shadow: 0 0 0 2px rgba(201, 29, 35, .12); }
+    .mobile-control[readonly] { color: #555b61; background: #f3f4f5; }
+    .mobile-control.has-dropdown { padding-right: 48px; }
+    .mobile-control.has-location-action { padding-right: 64px; }
+
+    .mobile-location-toggle {
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      bottom: 1px;
+      width: 60px;
+      border: 0;
+      border-left: 1px solid #d4d7da;
+      border-radius: 0 7px 7px 0;
+      color: #34383c;
+      background: #f5f6f7;
+      font: 600 13px/1.1 -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+
+    .mobile-dropdown-toggle {
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      bottom: 1px;
+      width: 44px;
+      border: 0;
+      border-left: 1px solid #d4d7da;
+      border-radius: 0 7px 7px 0;
+      color: #34383c;
+      background: #f5f6f7;
+      font-size: 18px;
+    }
+
+    /* Mobile order number: left prefix selector + right editable suffix. */
+    .nearby-dropdown-info { padding: 10px; color: #525a62; font-size: 12px; line-height: 1.45; }
+    .mobile-order-combo { display: flex; width: 100%; min-width: 0; gap: 7px; }
+    .mobile-order-prefix {
+      flex: 0 0 45%; width: 45%; min-width: 0; min-height: 44px;
+      border: 1px solid #b9bec4; border-radius: 8px;
+      padding: 6px 3px; background: #f5f6f7; color: #17191b;
+      font: 15px/1.35 -apple-system, "Microsoft YaHei", sans-serif;
+    }
+    .mobile-order-suffix { flex: 1 1 55%; min-width: 0; width: 55%; }
+    .mobile-daily-signature {
+      display: flex; align-items: center; gap: 10px; min-height: 42px;
+      padding: 5px 9px; margin: 3px 0 9px;
+      border: 1px solid #d5dadd; border-radius: 7px; color: #386046;
+      background: #f6fbf7; font-size: 12px;
+    }
+    .mobile-daily-signature img { width: 58px; max-height: 34px; object-fit: contain; transform: scaleX(.82); }
+    /* Each working-day confirmation is the SAME signed PNG as the customer signature. */
+    tr.daily td.daily-confirmation-cell { position: relative; overflow: hidden; }
+    tr.daily .daily-confirmation-signature {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 60%;
+      height: 88%;
+      display: block;
+      object-fit: contain;
+      transform: translate(-50%, -50%) scaleX(.82);
+      transform-origin: center center;
+      pointer-events: none;
+    }
+    tr.daily .daily-confirmation-signature[hidden] { display: none !important; }
+    tr.daily input.daily-confirmation-with-signature { opacity: 0 !important; }
+
+    .mobile-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 10px; }
+    .mobile-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .equipment-pair-grid,
+    .equipment-top-pair-grid,
+    .travel-pair-grid,
+    .work-date-pair-grid,
+    .work-time-pair-grid {
+      width: 100%;
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      column-gap: 10px;
+    }
+    .equipment-pair-grid > .mobile-field,
+    .equipment-top-pair-grid > .mobile-field,
+    .travel-pair-grid > .mobile-field,
+    .work-date-pair-grid > .mobile-field,
+    .work-time-pair-grid > .mobile-field { min-width: 0; }
+    .equipment-pair-grid .mobile-field > span,
+    .equipment-top-pair-grid .mobile-field > span,
+    .travel-pair-grid .mobile-field > span,
+    .work-date-pair-grid .mobile-field > span,
+    .work-time-pair-grid .mobile-field > span { line-height: 1.25; }
+
+    .mobile-action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 11px; }
+    .mobile-action-row button,
+    .mobile-week-actions button,
+    .mobile-signature-button {
+      min-height: 40px;
+      border: 1px solid #b7bbc0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: #292d31;
+      background: #f7f8f9;
+      font: 600 14px/1.2 -apple-system, "Microsoft YaHei", sans-serif;
+    }
+
+    .report-preview-button {
+      width: 100%;
+      border-color: #188038 !important;
+      color: #fff !important;
+      background: #188038 !important;
+    }
+
+    .report-preview-button:active {
+      background: #116b2d !important;
+    }
+
+    .mobile-week-actions { display: flex; gap: 7px; }
+    .mobile-week-actions button { min-height: 34px; padding: 6px 10px; }
+
+    .mobile-service-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      border-bottom: 1px solid #f0f1f2;
+      font-size: 14px;
+    }
+
+    .mobile-service-option:last-child { border-bottom: 0; }
+    .mobile-service-option input { width: 22px; height: 22px; accent-color: var(--ui-red); }
+
+    .mobile-week-row {
+      margin-bottom: 10px;
+      border: 1px solid #e0e2e5;
+      border-radius: 9px;
+      padding: 10px;
+      background: #fafafa;
+    }
+
+    .mobile-week-row:last-child { margin-bottom: 0; }
+    .mobile-week-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 8px;
+    }
+    .mobile-week-name { margin: 0; color: #34383c; font-size: 13px; font-weight: 700; }
+    .mobile-week-row-head .mobile-week-actions { flex: 0 0 auto; }
+    .mobile-week-row-head .mobile-week-actions button { min-width: 62px; }
+    .mobile-signature-preview { display: block; width: min(34%, 145px); height: 78px; margin: 0 auto 8px; padding: 3px; object-fit: fill; border: 1px dashed #b8bdc2; border-radius: 8px; background: #fafafa; }
+    .mobile-signature-preview[hidden] { display: none; }
+    .mobile-signature-block + .mobile-signature-block { margin-top: 13px; padding-top: 13px; border-top: 1px solid #e5e7e9; }
+
+    .mobile-global-suggestions button { padding: 10px 12px; font-size: 15px; line-height: 1.25; }
+
+    /* PDF capture rules must stay active even when html2canvas uses a desktop-sized virtual viewport. */
+    body.pdf-rendering .cell-action,
+    body.pdf-rendering .signature-launch { display: none !important; }
+
+    body.pdf-rendering input.field,
+    body.pdf-rendering select.field,
+    body.pdf-rendering textarea.field,
+    body.pdf-rendering .signature-entry input {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    body.pdf-rendering .customer-signature-entry {
+      border-color: transparent !important;
+      background: transparent !important;
+    }
+
+    @media screen and (max-width: 900px) {
+      .toolbar {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 7px;
+        padding: 8px max(9px, env(safe-area-inset-right)) 8px max(9px, env(safe-area-inset-left));
+      }
+
+      .toolbar button { padding: 9px 12px; font-size: 13px; }
+      .mobile-editor input,
+      .mobile-editor textarea,
+      .mobile-editor select { font-size: 16px !important; }
+      #installApp { display: none !important; }
+      .toolbar-note { order: 2; flex: 1 0 100%; max-width: none; }
+      .stage { display: block; overflow: visible; padding: 10px max(9px, env(safe-area-inset-right)) 28px max(9px, env(safe-area-inset-left)); }
+      .sheet { display: none; }
+      .mobile-editor { display: block; width: 100%; max-width: 560px; margin: 0 auto; }
+
+      .mobile-global-suggestions {
+        right: auto;
+        bottom: auto;
+        max-height: min(44vh, 340px);
+        border-radius: 9px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .24);
+      }
+
+      .calendar-picker {
+        max-width: calc(100vw - 16px);
+        max-height: min(72vh, 520px) !important;
+      }
+
+      .calendar-day { min-height: 50px; }
+
+      body.pdf-rendering .sheet {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        box-shadow: none;
+        pointer-events: none;
+      }
+
+      body.pdf-rendering { overflow: hidden; }
+      body.pdf-rendering::after {
+        content: "";
+        position: fixed;
+        z-index: 1100;
+        left: 50%;
+        bottom: calc(22px + env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        border-radius: 999px;
+        padding: 0;
+        color: transparent;
+        background: transparent;
+        font: 600 15px/1.2 -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+        box-shadow: none;
+        white-space: nowrap;
+      }
+      body.pdf-rendering .cell-action,
+      body.pdf-rendering .signature-launch { display: none !important; }
+      body.pdf-rendering input.field,
+      body.pdf-rendering select.field,
+      body.pdf-rendering textarea.field,
+      body.pdf-rendering .signature-entry input {
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+      body.pdf-rendering .customer-signature-entry { border-color: transparent !important; background: transparent !important; }
+      body.pdf-rendering .report-table tr,
+      body.pdf-rendering .report-table td[rowspan] { overflow: visible !important; }
+      body.pdf-rendering .signature-date-value {
+        color: #000 !important;
+      }
+
+      .signature-pad-modal { padding: 0; }
+      .signature-pad-card {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        border-radius: 0;
+      }
+
+      .signature-pad-head { padding-top: calc(11px + env(safe-area-inset-top)); }
+      .signature-canvas-wrap { min-height: 56dvh; }
+      .signature-pad-actions { flex-wrap: wrap; padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right)); }
+      .pen-status { flex: 1 0 100%; text-align: center; }
+      .signature-pad-actions button { flex: 1 1 0; padding-inline: 8px; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
+        background: #fff;
+      }
+
+      .toolbar,
+      .location-panel,
+      .compact-suggestions,
+      .mobile-editor,
+      .pdf-ready-panel,
+      .pdf-review-panel,
+      .cell-action,
+      .signature-pad-modal,
+      .signature-launch { display: none !important; }
+
+      .stage { display: block; padding: 0; }
+
+      .sheet {
+        width: 210mm;
+        height: 297mm;
+        box-shadow: none;
+      }
+
+      table.report-table {
+        border-collapse: collapse !important;
+        border: .50mm solid #000 !important;
+      }
+
+      .report-table td {
+        border: .20mm solid #000 !important;
+        background: #fff !important;
+      }
+
+      .three-entry-row:nth-child(1),
+      .three-entry-row:nth-child(2) {
+        border-bottom-width: .20mm !important;
+      }
+
+      input.field,
+      select.field,
+      textarea.field,
+      .signature-entry input {
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+
+      select.field { appearance: none; }
+      input::placeholder, textarea::placeholder { color: transparent !important; }
+      .customer-signature-entry { border-color: transparent !important; background: transparent !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar" role="toolbar" aria-label="报告工具栏">
+    <button type="button" id="exportPdf">打印页面</button>
+    <button class="secondary" type="button" id="addWeekRow">添加工作日</button>
+    <button class="secondary" type="button" id="removeWeekRow">删除工作日</button>
+    <button class="secondary" type="button" id="exportBackup">导出备份</button>
+    <button class="secondary" type="button" id="importBackup">导入备份</button>
+    <button class="secondary" type="button" id="clearLocalData">清除缓存信息</button>
+    <input id="importBackupFile" type="file" accept="application/json,.json" hidden>
+  </div>
+  <span id="offlineBadge" hidden></span>
+  <span id="locationStatus" hidden></span>
+  <button id="installApp" type="button" hidden></button>
+  <div id="installPanel" hidden><button id="closeInstall" type="button" hidden></button></div>
+
+  <main class="stage">
+    <section class="mobile-editor" id="mobileEditor" aria-label="手机版售后服务报告填写界面"></section>
+    <section class="sheet" id="reportPage" aria-label="售后服务工作时间表/报告">
+      <img class="header-image" src="assets/industrial-header.png" alt="售后服务工作时间表及乐嘉文工业技术（上海）有限公司页眉">
+
+      <div class="table-wrap">
+        <table class="report-table">
+          <colgroup><col><col><col><col><col><col><col><col><col></colgroup>
+          <tbody>
+            <tr class="r1">
+              <td class="label" colspan="3">公司名称 Company Name</td>
+              <td class="field-cell" colspan="6">
+                <input class="field" id="companyName" name="company_name" list="companyHistoryOptions" autocomplete="organization" aria-label="公司名称">
+              </td>
+            </tr>
+            <tr class="r2">
+              <td class="label" colspan="3">公司地点 Company Address</td>
+              <td class="field-cell" colspan="6">
+                <input class="field" id="companyAddress" name="company_address" autocomplete="street-address" aria-label="公司地址">
+              </td>
+            </tr>
+            <tr class="r3">
+              <td class="center" rowspan="2"><div class="stacked"><span>客户联系人</span><span>Contact Person</span></div></td>
+              <td class="field-cell" colspan="4"><div class="inline-field"><span class="field-prefix">姓名 Name：</span><input class="field" name="contact_name" list="contactNAOptions" aria-label="联系人姓名" autocomplete="off"><datalist id="contactNAOptions"><option value="N/A"></option></datalist></div></td>
+              <td class="field-cell" colspan="4"><div class="inline-field"><span class="field-prefix">电子邮箱 Email：</span><input class="field" name="contact_email" list="contactNAOptions" aria-label="联系人电子邮箱" autocomplete="off"></div></td>
+            </tr>
+            <tr class="r4">
+              <td class="field-cell" colspan="4"><div class="inline-field"><span class="field-prefix">电话 TEL：</span><input class="field" name="contact_phone" list="contactNAOptions" aria-label="联系人电话" autocomplete="off"></div></td>
+              <td class="field-cell" colspan="4"><div class="inline-field"><span class="field-prefix">职位 Title：</span><input class="field" name="contact_title" list="contactTitleOptions" aria-label="联系人职位" autocomplete="off"><datalist id="contactTitleOptions"><option value="工程师"></option><option value="经理"></option><option value="主管"></option><option value="主任"></option><option value="N/A"></option></datalist></div></td>
+            </tr>
+            <tr class="r5">
+              <td class="center"><div class="stacked"><span>合 同 号</span><span>Order Number</span></div></td>
+              <td class="field-cell" colspan="4"><input class="field" name="order_number" aria-label="合同号"></td>
+              <td class="center compact-label" colspan="2"><div class="stacked"><span>设备生产厂商</span><span>Supplier</span></div></td>
+              <td class="field-cell" colspan="2">
+                <input class="field with-action" id="supplierInput" name="supplier" aria-label="设备生产厂商" aria-controls="supplierSuggestions" aria-expanded="false" autocomplete="off">
+                <button class="cell-action" type="button" id="supplierDropdown">选择</button>
+                <datalist id="supplierOptions" hidden>
+                  <option value="B+S"></option><option value="SKAN"></option><option value="HH"></option>
+                  <option value="OPTIMAGS"></option><option value="KORSCH"></option><option value="DELAMA"></option>
+                  <option value="Glatt"></option><option value="ERWEKA"></option><option value="Tema"></option>
+                  <option value="SEPHA"></option><option value="ROTZINGER"></option>
+                </datalist>
+              </td>
+            </tr>
+            <tr class="r6">
+              <td class="center inline-label">工程师 Engineer</td>
+              <td class="field-cell" colspan="2"><input class="field" name="engineer_1" list="engineerOptions" aria-label="工程师一" autocomplete="off">
+                <datalist id="engineerOptions">
+                  <option value="Oliver Chen"></option><option value="Yun Pan"></option><option value="Tom Tang"></option>
+                  <option value="Denise Jiang"></option><option value="Cala Zhang"></option><option value="Neke Zhou"></option>
+                  <option value="Richard Shi"></option><option value="Bob Zhao"></option><option value="Leo Zhu"></option>
+                  <option value="Vic Shi"></option><option value="Ethan Xu"></option><option value="Lance Zhu"></option>
+                  <option value="John Wang"></option><option value="Sunny Yang"></option><option value="Flank Zhang"></option>
+                </datalist>
+              </td>
+              <td class="center inline-label" colspan="2">工程师 Engineer</td>
+              <td class="field-cell" colspan="2"><input class="field" name="engineer_2" list="engineerOptions" aria-label="工程师二" autocomplete="off"></td>
+              <td colspan="2" rowspan="4">
+                <div class="service-options" aria-label="服务类型">
+                  <label><input type="checkbox" name="service_type" value="设备就位">设备就位 Positioning</label>
+                  <label><input type="checkbox" name="service_type" value="设备安装">设备安装 Installation</label>
+                  <label><input type="checkbox" name="service_type" value="设备调试">设备调试 Commissioning</label>
+                  <label><input type="checkbox" name="service_type" value="设备维护培训">设备维护培训 Training</label>
+                  <label><input type="checkbox" name="service_type" value="故障排除">故障排除 Trouble shooting</label>
+                  <label><input type="checkbox" name="service_type" value="其他">其 它 Other</label>
+                </div>
+              </td>
+            </tr>
+            <tr class="r7">
+              <td class="label reference-label" colspan="3" rowspan="2">设备型号 Machine Type</td>
+              <td class="field-cell lined-field three-entry-cell machine-type-cell" colspan="4" rowspan="2">
+  <div class="three-entry-row">
+    <input class="field with-action" id="machineTypeInput" name="machine_type" list="contactNAOptions" aria-label="设备型号1" autocomplete="off">
+    <button class="cell-action" type="button" id="machineTypeDropdown">选择</button>
+  </div>
+
+  <div class="three-entry-row">
+    <input class="field with-action" id="machineTypeInput2" name="machine_type_2" list="contactNAOptions" aria-label="设备型号2" autocomplete="off">
+    <button class="cell-action" type="button" id="machineTypeDropdown2">选择</button>
+  </div>
+
+  <div class="three-entry-row">
+    <input class="field with-action" id="machineTypeInput3" name="machine_type_3" list="contactNAOptions" aria-label="设备型号3" autocomplete="off">
+    <button class="cell-action" type="button" id="machineTypeDropdown3">选择</button>
+  </div>
+</td>
+            </tr>
+            <tr class="r8"></tr>
+            <tr class="r9">
+              <td class="label reference-label" colspan="3">设备编号 Serial No.</td>
+              <td class="field-cell lined-field three-entry-cell serial-number-cell" colspan="4">
+                <div class="three-entry-row">
+                  <input class="field with-action" id="serialNumberInput" name="serial_number" list="contactNAOptions" aria-label="设备编号1" autocomplete="off">
+                  <button class="cell-action" type="button" id="serialNumberDropdown">选择</button>
+                </div>
+                <div class="three-entry-row">
+                  <input class="field with-action" id="serialNumberInput2" name="serial_number_2" list="contactNAOptions" aria-label="设备编号2" autocomplete="off">
+                  <button class="cell-action" type="button" id="serialNumberDropdown2">选择</button>
+                </div>
+                <div class="three-entry-row">
+                  <input class="field with-action" id="serialNumberInput3" name="serial_number_3" list="contactNAOptions" aria-label="设备编号3" autocomplete="off">
+                  <button class="cell-action" type="button" id="serialNumberDropdown3">选择</button>
+                </div>
+              </td>
+            </tr>
+            <tr class="r10">
+              <td class="center" colspan="3"><div class="stacked"><span>起止纪录</span><span>Travel Record</span></div></td>
+              <td class="center compact-label" colspan="2"><div class="stacked"><span>出发地点</span><span>From</span></div></td>
+              <td class="center compact-label" colspan="2"><div class="stacked"><span>到达地点</span><span>To</span></div></td>
+              <td class="center compact-label"><div class="stacked"><span>日期</span><span>Date</span></div></td>
+              <td class="center compact-label"><div class="stacked"><span>时间</span><span>Time</span></div></td>
+            </tr>
+            <tr class="r11">
+              <td class="label" colspan="3">去程 Departure</td>
+              <td class="field-cell" colspan="2"><input class="field" name="departure_from" list="travelLocationOptions" aria-label="去程出发地点" autocomplete="off">
+                <datalist id="travelLocationOptions">
+                  <option value="上海"></option><option value="苏州"></option><option value="泰州"></option><option value="杭州"></option>
+                  <option value="宜昌"></option><option value="武汉"></option><option value="广州"></option><option value="北京"></option>
+                  <option value="深圳"></option><option value="常州"></option><option value="扬州"></option><option value="南通"></option><option value="合肥"></option>
+                </datalist>
+              </td>
+              <td class="field-cell" colspan="2"><input class="field" name="departure_to" list="travelLocationOptions" aria-label="去程到达地点" autocomplete="off"></td>
+              <td class="field-cell"><input class="field date-input" name="departure_date" list="dateOptions" aria-label="去程日期" autocomplete="off"></td>
+              <td class="field-cell"><input class="field time-input" name="departure_time" list="timeOptions" aria-label="去程时间" autocomplete="off"></td>
+            </tr>
+            <tr class="r12">
+              <td class="label" colspan="3">回程 Return</td>
+              <td class="field-cell" colspan="2"><input class="field" name="return_from" list="travelLocationOptions" aria-label="回程出发地点" autocomplete="off"></td>
+              <td class="field-cell" colspan="2"><input class="field" name="return_to" list="travelLocationOptions" aria-label="回程到达地点" autocomplete="off"></td>
+              <td class="field-cell"><input class="field date-input" name="return_date" list="dateOptions" aria-label="回程日期" autocomplete="off"></td>
+              <td class="field-cell"><input class="field time-input" name="return_time" list="timeOptions" aria-label="回程时间" autocomplete="off"></td>
+            </tr>
+            <tr class="r13">
+              <td class="center" colspan="3"><div class="stacked"><span>星 期</span><span>Week</span></div></td>
+              <td class="center compact-label" colspan="2"><div class="stacked"><span>日 期</span><span>Date</span></div></td>
+              <td class="center compact-label" colspan="2"><div class="stacked"><span>开始时间</span><span>Start Time</span></div></td>
+              <td class="center compact-label"><div class="stacked"><span>结束时间</span><span>End Time</span></div></td>
+              <td class="center compact-label"><div class="stacked"><span>客户签字确认</span><span class="signature-header-small">Customer Signature</span><span class="signature-header-small">(if necessary)</span></div></td>
+            </tr>
+            <tr class="daily">
+              <td class="field-cell" colspan="3"><input class="field weekday" name="weekday_1" readonly aria-label="星期一行"></td>
+              <td class="field-cell" colspan="2"><input class="field date-input linked-date" name="work_date_1" data-weekday="weekday_1" list="dateOptions" aria-label="工作日期一" autocomplete="off"></td>
+              <td class="field-cell" colspan="2"><input class="field time-input" name="start_time_1" list="timeOptions" aria-label="开始时间一" autocomplete="off"></td>
+              <td class="field-cell"><input class="field time-input" name="end_time_1" list="timeOptions" aria-label="结束时间一" autocomplete="off"></td>
+              <td class="field-cell"><input class="field" name="confirmation_1" aria-label="客户签字确认一"></td>
+            </tr>
+            <tr class="daily">
+              <td class="field-cell" colspan="3"><input class="field weekday" name="weekday_2" readonly aria-label="星期二行"></td>
+              <td class="field-cell" colspan="2"><input class="field date-input linked-date" name="work_date_2" data-weekday="weekday_2" list="dateOptions" aria-label="工作日期二" autocomplete="off"></td>
+              <td class="field-cell" colspan="2"><input class="field time-input" name="start_time_2" list="timeOptions" aria-label="开始时间二" autocomplete="off"></td>
+              <td class="field-cell"><input class="field time-input" name="end_time_2" list="timeOptions" aria-label="结束时间二" autocomplete="off"></td>
+              <td class="field-cell"><input class="field" name="confirmation_2" aria-label="客户签字确认二"></td>
+            </tr>
+            <tr class="daily">
+              <td class="field-cell" colspan="3"><input class="field weekday" name="weekday_3" readonly aria-label="星期三行"></td>
+              <td class="field-cell" colspan="2"><input class="field date-input linked-date" name="work_date_3" data-weekday="weekday_3" list="dateOptions" aria-label="工作日期三" autocomplete="off"></td>
+              <td class="field-cell" colspan="2"><input class="field time-input" name="start_time_3" list="timeOptions" aria-label="开始时间三" autocomplete="off"></td>
+              <td class="field-cell"><input class="field time-input" name="end_time_3" list="timeOptions" aria-label="结束时间三" autocomplete="off"></td>
+              <td class="field-cell"><input class="field" name="confirmation_3" aria-label="客户签字确认三"></td>
+            </tr>
+            <tr class="daily">
+              <td class="field-cell" colspan="3"><input class="field weekday" name="weekday_4" readonly aria-label="星期四行"></td>
+              <td class="field-cell" colspan="2"><input class="field date-input linked-date" name="work_date_4" data-weekday="weekday_4" list="dateOptions" aria-label="工作日期四" autocomplete="off"></td>
+              <td class="field-cell" colspan="2"><input class="field time-input" name="start_time_4" list="timeOptions" aria-label="开始时间四" autocomplete="off"></td>
+              <td class="field-cell"><input class="field time-input" name="end_time_4" list="timeOptions" aria-label="结束时间四" autocomplete="off"></td>
+              <td class="field-cell"><input class="field" name="confirmation_4" aria-label="客户签字确认四"></td>
+            </tr>
+            <tr class="daily">
+              <td class="field-cell" colspan="3"><input class="field weekday" name="weekday_5" readonly aria-label="星期五行"></td>
+              <td class="field-cell" colspan="2"><input class="field date-input linked-date" name="work_date_5" data-weekday="weekday_5" list="dateOptions" aria-label="工作日期五" autocomplete="off"></td>
+              <td class="field-cell" colspan="2"><input class="field time-input" name="start_time_5" list="timeOptions" aria-label="开始时间五" autocomplete="off"></td>
+              <td class="field-cell"><input class="field time-input" name="end_time_5" list="timeOptions" aria-label="结束时间五" autocomplete="off"></td>
+              <td class="field-cell"><input class="field" name="confirmation_5" aria-label="客户签字确认五"></td>
+            </tr>
+            <tr class="daily">
+              <td class="field-cell" colspan="3"><input class="field weekday" name="weekday_6" readonly aria-label="星期六行"></td>
+              <td class="field-cell" colspan="2"><input class="field date-input linked-date" name="work_date_6" data-weekday="weekday_6" list="dateOptions" aria-label="工作日期六" autocomplete="off"></td>
+              <td class="field-cell" colspan="2"><input class="field time-input" name="start_time_6" list="timeOptions" aria-label="开始时间六" autocomplete="off"></td>
+              <td class="field-cell"><input class="field time-input" name="end_time_6" list="timeOptions" aria-label="结束时间六" autocomplete="off"></td>
+              <td class="field-cell"><input class="field" name="confirmation_6" aria-label="客户签字确认六"></td>
+            </tr>
+            <tr class="r20" id="serviceDetailsRow">
+              <td class="notes-cell" colspan="9"><textarea class="field notes-field" name="service_details" aria-label="服务工作内容" placeholder="服务工作内容 / Service details"></textarea></td>
+            </tr>
+            <tr class="r21">
+              <td class="signature-cell" colspan="9">
+                <div class="signature-grid">
+                  <section class="signature-party">
+                    <div class="party-name">客户 Customer</div>
+                    <div class="signature-entry customer-signature-entry" id="customerSignatureEntry" role="button" tabindex="0" aria-label="打开客户手写签字板">
+                      <button class="signature-launch" id="customerSignatureLaunch" type="button">请在报告预览中签字 / Sign in report preview</button>
+                      <img class="captured-signature" id="customerSignatureImage" alt="客户手写签字" hidden>
+                      <input type="hidden" id="customerSignatureData" name="customer_signature">
+                    </div>
+                    <div class="signature-label">签字 Signature</div>
+                    <div class="signature-date-line"><span>日期 Date：</span><span class="signature-date-value" id="customerSignatureDateValue"></span><input type="hidden" name="customer_signature_date" aria-label="客户签字日期"></div>
+                  </section>
+                  <section class="signature-party">
+                    <div class="party-name">乐嘉文工业技术（上海）有限公司</div>
+                    <div class="signature-entry customer-signature-entry" id="companySignatureEntry" role="button" tabindex="0" aria-label="打开公司手写签字板">
+                      <button class="signature-launch" id="companySignatureLaunch" type="button">请在报告预览中签字 / Sign in report preview</button>
+                      <img class="captured-signature" id="companySignatureImage" alt="公司手写签字" hidden>
+                      <input type="hidden" id="companySignatureData" name="company_signature">
+                    </div>
+                    <div class="signature-label">签字 Signature</div>
+                    <div class="signature-date-line"><span>日期 Date：</span><span class="signature-date-value" id="companySignatureDateValue"></span><input type="hidden" name="company_signature_date" aria-label="公司签字日期"></div>
+                  </section>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="office-footer" aria-label="办事处联系方式">
+        <img src="assets/customer-care-footer.png" alt="客户服务部及各办事处联系方式">
+      </footer>
+      <div class="print-date-meta">print date_<strong id="printDateValue"></strong></div>
+      <div class="page-number">1 of 1</div>
+    </section>
+  </main>
+
+
+  <div class="pdf-ready-panel" id="pdfReadyPanel" hidden role="dialog" aria-modal="true" aria-labelledby="pdfReadyTitle">
+    <section class="pdf-ready-card">
+      <h2 id="pdfReadyTitle">PDF 已生成</h2>
+      <p id="pdfReadyMessage" hidden></p>
+      <div class="pdf-ready-actions">
+        <button class="primary" type="button" id="shareGeneratedPdf">分享/发送 PDF</button>
+        <button type="button" id="openGeneratedPdf">打开 PDF</button>
+        <button type="button" id="downloadGeneratedPdf">下载 PDF</button>
+        <button type="button" id="closePdfReady">关闭</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="pdf-review-panel" id="customerPdfReviewPanel" hidden role="dialog" aria-modal="true" aria-labelledby="customerPdfReviewTitle">
+    <section class="pdf-review-card">
+      <header class="pdf-review-head">
+        <div><strong id="customerPdfReviewTitle">报告预览</strong></div>
+        <button class="pdf-review-close" id="closeCustomerPdfReview" type="button" aria-label="关闭 PDF 预览">×</button>
+      </header>
+      <div class="pdf-review-scroll" id="customerPdfReviewScroll">
+        <div class="pdf-review-zoom-controls" aria-label="报告预览缩放">
+          <button type="button" id="pdfReviewZoomOut" aria-label="缩小预览">−</button>
+          <button type="button" class="zoom-value" id="pdfReviewZoomReset" aria-label="恢复 100%">100%</button>
+          <button type="button" id="pdfReviewZoomIn" aria-label="放大预览">＋</button>
+          
+        </div>
+        <div class="pdf-review-pages" id="customerPdfReviewPages">
+          <img class="pdf-review-preview" id="customerPdfReviewImage" alt="完整 PDF 报告预览">
+        </div>
+      </div>
+      <div class="pdf-review-sign-status" id="pdfReviewSignStatus" hidden></div>
+      <div class="pdf-review-actions">
+        <button type="button" id="reviewCustomerSign">客户手写签字</button>
+        <button type="button" id="reviewCompanySign">公司手写签字</button>
+        <button type="button" id="backFromCustomerPdfReview">返回修改</button>
+        <button class="primary" type="button" id="generateSignedReport" disabled>生成PDF</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="signature-pad-modal" id="signaturePadModal" hidden role="dialog" aria-modal="true" aria-labelledby="signaturePadTitle">
+    <section class="signature-pad-card">
+      <header class="signature-pad-head">
+        <h2 id="signaturePadTitle">客户手写签字 <span>Customer signature</span></h2>
+        <button class="signature-pad-close" id="closeSignaturePad" type="button" aria-label="关闭签字板">×</button>
+      </header>
+      <div class="signature-canvas-wrap" id="signatureCanvasWrap"><canvas id="signatureCanvas" aria-label="客户手写签字画布"></canvas></div>
+      <div class="signature-pad-actions">
+        <span class="pen-status" id="penStatus" hidden></span>
+        <button type="button" id="clearSignature">清除</button>
+        <button type="button" id="cancelSignature">取消</button>
+        <button class="primary" type="button" id="saveSignature">保存签字</button>
+      </div>
+    </section>
+  </div>
+
+  <datalist id="companyHistoryOptions"></datalist>
+  <div class="compact-suggestions" id="supplierSuggestions" hidden role="listbox" aria-label="设备生产厂商选项"></div>
+  <div class="compact-suggestions" id="naSuggestions" hidden role="listbox" aria-label="N/A 选项"><button type="button" role="option">N/A</button></div>
+  <div class="compact-suggestions mobile-global-suggestions" id="globalSuggestions" hidden role="listbox" aria-label="当前字段选项"></div>
+  <div class="calendar-picker" id="calendarPicker" hidden role="dialog" aria-modal="false" aria-label="日期选择日历"></div>
+  <datalist id="dateOptions"></datalist>
+  <datalist id="timeOptions"></datalist>
+
+  <script src="assets/html2canvas.min.js"></script>
+  <script src="assets/jspdf.umd.min.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const dateOptionsList = document.getElementById('dateOptions');
+      const timeOptionsList = document.getElementById('timeOptions');
+      const reportPage = document.getElementById('reportPage');
+      const mobileEditor = document.getElementById('mobileEditor');
+      const globalSuggestions = document.getElementById('globalSuggestions');
+      const calendarPicker = document.getElementById('calendarPicker');
+      const locationStatus = document.getElementById('locationStatus');
+      const offlineBadge = document.getElementById('offlineBadge');
+      const addressField = document.getElementById('companyAddress');
+      const companyField = document.getElementById('companyName');
+      const installPanel = document.getElementById('installPanel');
+      const pdfReadyPanel = document.getElementById('pdfReadyPanel');
+      const pdfReadyMessage = document.getElementById('pdfReadyMessage');
+      const openGeneratedPdfButton = document.getElementById('openGeneratedPdf');
+      const shareGeneratedPdfButton = document.getElementById('shareGeneratedPdf');
+      const downloadGeneratedPdfButton = document.getElementById('downloadGeneratedPdf');
+      const customerPdfReviewPanel = document.getElementById('customerPdfReviewPanel');
+      const customerPdfReviewImage = document.getElementById('customerPdfReviewImage');
+      const customerPdfReviewPages = document.getElementById('customerPdfReviewPages');
+      const customerPdfReviewScroll = document.getElementById('customerPdfReviewScroll');
+      const pdfReviewZoomOutButton = document.getElementById('pdfReviewZoomOut');
+      const pdfReviewZoomResetButton = document.getElementById('pdfReviewZoomReset');
+      const pdfReviewZoomInButton = document.getElementById('pdfReviewZoomIn');
+      const reviewCustomerSignButton = document.getElementById('reviewCustomerSign');
+      const reviewCompanySignButton = document.getElementById('reviewCompanySign');
+      const generateSignedReportButton = document.getElementById('generateSignedReport');
+      const pdfReviewSignStatus = document.getElementById('pdfReviewSignStatus');
+      const supplierInput = document.getElementById('supplierInput');
+      const supplierDropdown = document.getElementById('supplierDropdown');
+      const supplierSuggestions = document.getElementById('supplierSuggestions');
+      const machineTypeInput = document.getElementById('machineTypeInput');
+      const machineTypeDropdown = document.getElementById('machineTypeDropdown');
+      const machineTypeInput2 = document.getElementById('machineTypeInput2');
+      const machineTypeDropdown2 = document.getElementById('machineTypeDropdown2');
+      const machineTypeInput3 = document.getElementById('machineTypeInput3');
+      const machineTypeDropdown3 = document.getElementById('machineTypeDropdown3');
+      const serialNumberInput = document.getElementById('serialNumberInput');
+      const serialNumberDropdown = document.getElementById('serialNumberDropdown');
+      const serialNumberInput2 = document.getElementById('serialNumberInput2');
+      const serialNumberDropdown2 = document.getElementById('serialNumberDropdown2');
+      const serialNumberInput3 = document.getElementById('serialNumberInput3');
+      const serialNumberDropdown3 = document.getElementById('serialNumberDropdown3');
+      const naDropdownPairs = [
+        [machineTypeInput, machineTypeDropdown],
+        [machineTypeInput2, machineTypeDropdown2],
+        [machineTypeInput3, machineTypeDropdown3],
+        [serialNumberInput, serialNumberDropdown],
+        [serialNumberInput2, serialNumberDropdown2],
+        [serialNumberInput3, serialNumberDropdown3]
+      ];
+      const naSuggestions = document.getElementById('naSuggestions');
+      const customerSignatureEntry = document.getElementById('customerSignatureEntry');
+      const customerSignatureLaunch = document.getElementById('customerSignatureLaunch');
+      const customerSignatureImage = document.getElementById('customerSignatureImage');
+      const customerSignatureData = document.getElementById('customerSignatureData');
+      const companySignatureEntry = document.getElementById('companySignatureEntry');
+      const companySignatureLaunch = document.getElementById('companySignatureLaunch');
+      const companySignatureImage = document.getElementById('companySignatureImage');
+      const companySignatureData = document.getElementById('companySignatureData');
+      const signaturePadModal = document.getElementById('signaturePadModal');
+      const signaturePadTitle = document.getElementById('signaturePadTitle');
+      const signatureCanvasWrap = document.getElementById('signatureCanvasWrap');
+      const signatureCanvas = document.getElementById('signatureCanvas');
+      const signatureContext = signatureCanvas.getContext('2d', { willReadFrequently: true });
+      const penStatus = document.getElementById('penStatus');
+      let nextDailyRowId = 7;
+      let activeNaInput = null;
+      let activeNaButton = null;
+      let deferredInstallPrompt = null;
+      let signatureDrawing = false;
+      let signatureHasInk = false;
+      let signatureLastPoint = null;
+      let restoringLocalState = false;
+      let localSaveTimer = null;
+      let activeGlobalInput = null;
+      let activeCalendarInput = null;
+      let calendarMonthOffset = 0;
+      let activeSignatureParty = 'customer';
+      let latestGeneratedPdf = null;
+      let latestCustomerReviewPdf = null;
+      let reviewSignaturePartyPending = null;
+
+      const DEFAULT_DAILY_ROWS = 6;
+      const MIN_DAILY_ROWS = 1;
+      const MAX_DAILY_ROWS = 30;
+      const DAILY_ROW_HEIGHT_MM = 6.58;
+      const DEFAULT_NOTES_HEIGHT_MM = 34.66;
+      const PDF_TABLE_MAX_HEIGHT_MM = 224.50;
+      const PDF_CONTINUATION_HEADER_HEIGHT_MM = 12.00;
+      const PDF_SIGNATURE_HEIGHT_MM = 27.69;
+      const STORAGE_KEY = 'rieckermann-service-report-colleague-v1';
+      const BACKUP_KIND = 'rieckermann-service-report-colleague-backup';
+      const COMPANY_HISTORY_KEY = 'rieckermann-service-report-colleague-company-history-v1';
+      const COMPANY_HISTORY_LIMIT = 80;
+      const ORDER_PREFIXES = ['4PT', '4PK', '4PZ', '4F', '4E', '4H'];
+      const DEFAULT_REPORT_VALUES = Object.freeze({
+        departure_from: '上海',
+        return_to: '上海',
+        machine_type_2: 'N/A', serial_number_2: 'N/A',
+        machine_type_3: 'N/A', serial_number_3: 'N/A'
+      });
+
+      /* Defaults apply ONLY to a fresh/cleared report, never overwrite saved work. */
+      function applyReportDefaults() {
+        Object.entries(DEFAULT_REPORT_VALUES).forEach(([name, value]) => {
+          const field = reportField(name);
+          if (field) field.value = value;
+        });
+        const trouble = reportFields('service_type').find(field => field.value === '故障排除');
+        if (trouble) trouble.checked = true;
+      }
+
+      function readCompanyHistory() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(COMPANY_HISTORY_KEY) || '[]');
+          if (!Array.isArray(parsed)) return [];
+          return parsed
+            .filter(item => item && typeof item.name === 'string' && item.name.trim())
+            .map(item => ({
+              name: item.name.trim(),
+              address: String(item.address || '').trim(),
+              usedAt: Number(item.usedAt) || 0
+            }))
+            .sort((a, b) => b.usedAt - a.usedAt);
+        } catch (error) {
+          console.warn('Company history read failed', error);
+          return [];
+        }
+      }
+
+      function writeCompanyHistory(items) {
+        try {
+          localStorage.setItem(COMPANY_HISTORY_KEY, JSON.stringify(items.slice(0, COMPANY_HISTORY_LIMIT)));
+        } catch (error) {
+          console.warn('Company history write failed', error);
+        }
+      }
+
+      function rememberCompanyHistory(name = companyField?.value, address = addressField?.value) {
+        const cleanName = String(name || '').trim();
+        if (!cleanName || cleanName === 'N/A' || cleanName.length < 2) return;
+        const history = readCompanyHistory().filter(item => item.name.toLocaleLowerCase() !== cleanName.toLocaleLowerCase());
+        history.unshift({ name: cleanName, address: String(address || '').trim(), usedAt: Date.now() });
+        writeCompanyHistory(history);
+        refreshCompanySuggestionDatalist();
+      }
+
+      function refreshCompanySuggestionDatalist() {
+        const datalist = document.getElementById('companyHistoryOptions');
+        if (!datalist) return;
+        datalist.replaceChildren(...readCompanyHistory().map(item => new Option(item.name, item.name)));
+      }
+
+      function applyStoredCompanyAddress() {
+        const name = companyField?.value?.trim();
+        if (!name || addressField?.value?.trim()) return;
+        const match = readCompanyHistory().find(item => item.name.toLocaleLowerCase() === name.toLocaleLowerCase());
+        if (match?.address) {
+          addressField.value = match.address;
+          scheduleLocalSave();
+          syncMobileControlsFromReport();
+        }
+      }
+
+      const pad = number => String(number).padStart(2, '0');
+      const isoDate = date => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+
+      function fillDateOptions() {
+        dateOptionsList.replaceChildren();
+        const today = new Date();
+        const firstDay = new Date(today.getFullYear(), today.getMonth() - 1, 1, 12, 0, 0, 0);
+        const lastDay = new Date(today.getFullYear(), today.getMonth() + 2, 0, 12, 0, 0, 0);
+        for (let date = new Date(firstDay); date <= lastDay; date.setDate(date.getDate() + 1)) {
+          const value = isoDate(date);
+          dateOptionsList.append(new Option(value, value));
+        }
+      }
+
+      function fillTimeOptions() {
+        timeOptionsList.replaceChildren();
+        for (let minutes = 0; minutes <= 24 * 60; minutes += 30) {
+          const value = `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
+          timeOptionsList.append(new Option(value, value));
+        }
+      }
+
+      const isMobileLayout = () => window.matchMedia('(max-width: 900px)').matches;
+      const reportFields = name => [...reportPage.querySelectorAll('[name]')].filter(element => element.name === name);
+      const reportField = name => reportFields(name)[0] || null;
+
+      function signatureConfig(party = activeSignatureParty) {
+        return party === 'company'
+          ? { party: 'company', label: '公司', english: 'Company', entry: companySignatureEntry, launch: companySignatureLaunch, image: companySignatureImage, data: companySignatureData }
+          : { party: 'customer', label: '客户', english: 'Customer', entry: customerSignatureEntry, launch: customerSignatureLaunch, image: customerSignatureImage, data: customerSignatureData };
+      }
+
+      function mobileElement(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+        return element;
+      }
+
+      function pushMobileValue(input, source) {
+        source.value = input.value;
+        source.dispatchEvent(new Event('input', { bubbles: true }));
+        source.dispatchEvent(new Event('change', { bubbles: true }));
+        if (source.dataset.weekday) {
+          const weekdaySource = reportField(source.dataset.weekday);
+          [...mobileEditor.querySelectorAll('[data-source-name]')]
+            .filter(control => control.dataset.sourceName === source.dataset.weekday)
+            .forEach(control => { control.value = weekdaySource?.value || ''; });
+        }
+      }
+
+      function createMobileField(labelText, name, options = {}) {
+        const source = options.source || reportField(name);
+        if (!source) return null;
+        const label = mobileElement('label', 'mobile-field');
+        label.append(mobileElement('span', '', labelText));
+        const wrap = mobileElement('div', 'mobile-control-wrap');
+        const input = document.createElement(options.textarea ? 'textarea' : 'input');
+        input.className = 'mobile-control';
+        input.dataset.sourceName = name;
+        input.value = source.value || '';
+        input.readOnly = Boolean(options.readOnly || source.readOnly);
+        input.autocomplete = 'off';
+        input.setAttribute('aria-label', labelText);
+        if (options.textarea) input.rows = 6;
+        const listId = options.list || source.getAttribute('list');
+        const isCalendarField = listId === 'dateOptions';
+        const isTimePicker = listId === 'timeOptions';
+        if (listId) {
+          input.dataset.listId = listId;
+          input.classList.add('has-dropdown');
+        }
+        if (isCalendarField) {
+          input.dataset.picker = 'calendar';
+          input.readOnly = true;
+          input.inputMode = 'none';
+        } else if (isTimePicker) {
+          input.dataset.picker = 'time';
+          input.readOnly = true;
+          input.inputMode = 'none';
+        }
+        input.addEventListener('input', () => pushMobileValue(input, source));
+        input.addEventListener('change', () => pushMobileValue(input, source));
+        if (name === 'company_name') input.addEventListener('blur', () => rememberCompanyHistory(source.value, addressField.value));
+        if (isCalendarField) input.addEventListener('click', () => openCalendarPicker(input));
+        if (isTimePicker) input.addEventListener('click', () => openGlobalSuggestions(input, { showAll: true }));
+        wrap.append(input);
+        if (listId) {
+          const button = mobileElement('button', 'mobile-dropdown-toggle', isCalendarField ? '▦' : '⌄');
+          button.type = 'button';
+          button.setAttribute('aria-label', isCalendarField ? `打开${labelText}日历` : `打开${labelText}选项`);
+          button.addEventListener('pointerdown', event => event.preventDefault());
+          button.addEventListener('click', () => {
+            if (isCalendarField) openCalendarPicker(input);
+            else openGlobalSuggestions(input, { showAll: true });
+          });
+          wrap.append(button);
+        }
+        label.append(wrap);
+        return label;
+      }
+
+      function createMobileOrderField() {
+        const source = reportField('order_number');
+        if (!source) return null;
+        const label = mobileElement('label', 'mobile-field');
+        label.append(mobileElement('span', '', '合同号 Order Number'));
+        const combo = mobileElement('div', 'mobile-order-combo');
+        const prefix = document.createElement('select');
+        prefix.className = 'mobile-order-prefix';
+        prefix.dataset.orderPrefix = 'true';
+        prefix.setAttribute('aria-label', '合同号前缀');
+        prefix.append(new Option('前缀', ''));
+        ORDER_PREFIXES.forEach(code => prefix.append(new Option(code, code)));
+        const suffix = document.createElement('input');
+        suffix.className = 'mobile-control mobile-order-suffix';
+        suffix.dataset.orderSuffix = 'true';
+        suffix.autocomplete = 'off';
+        suffix.placeholder = '输入合同号';
+        suffix.setAttribute('aria-label', '合同号剩余部分');
+        const update = () => {
+          const full = source.value || '';
+          const code = ORDER_PREFIXES.find(item => full.startsWith(item)) || '';
+          prefix.value = code;
+          suffix.value = code ? full.slice(code.length) : full;
+        };
+        const commit = () => {
+          source.value = `${prefix.value}${suffix.value}`;
+          source.dispatchEvent(new Event('input', { bubbles: true }));
+          source.dispatchEvent(new Event('change', { bubbles: true }));
+        };
+        prefix.addEventListener('change', commit);
+        suffix.addEventListener('input', commit);
+        suffix.addEventListener('change', commit);
+        update();
+        combo.append(prefix, suffix);
+        label.append(combo);
+        return label;
+      }
+
+      function createMobileCard(titleText) {
+        const card = mobileElement('section', 'mobile-card');
+        const title = mobileElement('h2', 'mobile-card-title', titleText);
+        const body = mobileElement('div', 'mobile-card-body');
+        card.append(title, body);
+        return { card, title, body };
+      }
+
+      function appendMobileFields(parent, fields) {
+        fields.filter(Boolean).forEach(field => parent.append(field));
+      }
+
+      function createMobileAction(text, originalId) {
+        const button = mobileElement('button', '', text);
+        button.type = 'button';
+        button.addEventListener('click', () => document.getElementById(originalId)?.click());
+        return button;
+      }
+
+      function syncMobileControlsFromReport() {
+        mobileEditor.querySelectorAll('[data-source-name]').forEach(control => {
+          const source = reportField(control.dataset.sourceName);
+          if (source && document.activeElement !== control) control.value = source.value || '';
+        });
+        const orderPrefix = mobileEditor.querySelector('[data-order-prefix]');
+        const orderSuffix = mobileEditor.querySelector('[data-order-suffix]');
+        if (orderPrefix && orderSuffix && document.activeElement !== orderSuffix) {
+          const full = reportField('order_number')?.value || '';
+          const code = ORDER_PREFIXES.find(item => full.startsWith(item)) || '';
+          orderPrefix.value = code;
+          orderSuffix.value = code ? full.slice(code.length) : full;
+        }
+        [['customer', 'mobileCustomerSignaturePreview'], ['company', 'mobileCompanySignaturePreview']].forEach(([party, previewId]) => {
+          const config = signatureConfig(party);
+          const preview = mobileEditor.querySelector(`#${previewId}`);
+          if (!preview) return;
+          const hasSignature = config.data.value.startsWith('data:image/');
+          preview.hidden = !hasSignature;
+          if (hasSignature) preview.src = config.data.value;
+          else preview.removeAttribute('src');
+        });
+      }
+
+      function renderMobileEditor() {
+        syncSignatureDateDisplays();
+        mobileEditor.replaceChildren();
+        const heading = mobileElement('header', 'mobile-editor-head');
+        heading.append(mobileElement('h1', '', '售后服务工作时间表/报告'));
+        mobileEditor.append(heading);
+
+        const customer = createMobileCard('客户信息 / Customer');
+        appendMobileFields(customer.body, [
+          createMobileField('公司名称 Company Name', 'company_name', { list: 'companyHistoryOptions' }),
+          createMobileField('公司地点 Company Address', 'company_address'),
+          createMobileField('联系人姓名 Name', 'contact_name', { list: 'contactNAOptions' }),
+          createMobileField('电子邮箱 Email', 'contact_email', { list: 'contactNAOptions' }),
+          createMobileField('电话 TEL', 'contact_phone', { list: 'contactNAOptions' }),
+          createMobileField('职位 Title', 'contact_title', { list: 'contactTitleOptions' })
+        ]);
+        mobileEditor.append(customer.card);
+
+        const equipment = createMobileCard('设备与服务 / Equipment & Service');
+        const equipmentOrderSupplier = mobileElement('div', 'mobile-grid two equipment-top-pair-grid');
+        appendMobileFields(equipmentOrderSupplier, [
+          createMobileOrderField(),
+          createMobileField('设备生产厂商 Supplier', 'supplier', { list: 'supplierOptions' })
+        ]);
+        const equipmentEngineers = mobileElement('div', 'mobile-grid two equipment-top-pair-grid');
+        appendMobileFields(equipmentEngineers, [
+          createMobileField('工程师 Engineer 1', 'engineer_1', { list: 'engineerOptions' }),
+          createMobileField('工程师 Engineer 2', 'engineer_2', { list: 'engineerOptions' })
+        ]);
+        equipment.body.append(equipmentOrderSupplier, equipmentEngineers);
+        [
+          ['设备型号 Machine Type 1', 'machine_type', '设备编号 Serial No. 1', 'serial_number'],
+          ['设备型号 Machine Type 2', 'machine_type_2', '设备编号 Serial No. 2', 'serial_number_2'],
+          ['设备型号 Machine Type 3', 'machine_type_3', '设备编号 Serial No. 3', 'serial_number_3']
+        ].forEach(([typeLabel, typeName, serialLabel, serialName]) => {
+          const pair = mobileElement('div', 'mobile-grid two equipment-pair-grid');
+          appendMobileFields(pair, [
+            createMobileField(typeLabel, typeName, { list: 'contactNAOptions' }),
+            createMobileField(serialLabel, serialName, { list: 'contactNAOptions' })
+          ]);
+          equipment.body.append(pair);
+        });
+        const mobileServiceOptions = mobileElement('div', 'mobile-service-list');
+        reportFields('service_type').forEach(source => {
+          const sourceLabel = source.closest('label');
+          const label = mobileElement('label', 'mobile-service-option');
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = source.checked;
+          checkbox.addEventListener('change', () => {
+            source.checked = checkbox.checked;
+            source.dispatchEvent(new Event('change', { bubbles: true }));
+          });
+          label.append(checkbox, document.createTextNode(sourceLabel?.textContent.trim() || source.value));
+          mobileServiceOptions.append(label);
+        });
+        equipment.body.append(mobileElement('div', 'mobile-section-label', '服务类型 Service Type'), mobileServiceOptions);
+        mobileEditor.append(equipment.card);
+
+        const travel = createMobileCard('起止记录 / Travel Record');
+        const departurePlaces = mobileElement('div', 'mobile-grid two travel-pair-grid');
+        appendMobileFields(departurePlaces, [
+          createMobileField('去程出发地点 Departure From', 'departure_from', { list: 'travelLocationOptions' }),
+          createMobileField('去程到达地点 Departure To', 'departure_to', { list: 'travelLocationOptions' })
+        ]);
+        const departureDateTime = mobileElement('div', 'mobile-grid two travel-pair-grid');
+        appendMobileFields(departureDateTime, [
+          createMobileField('去程日期 Departure Date', 'departure_date', { list: 'dateOptions' }),
+          createMobileField('去程时间 Departure Time', 'departure_time', { list: 'timeOptions' })
+        ]);
+        const returnPlaces = mobileElement('div', 'mobile-grid two travel-pair-grid');
+        appendMobileFields(returnPlaces, [
+          createMobileField('回程出发地点 Return From', 'return_from', { list: 'travelLocationOptions' }),
+          createMobileField('回程到达地点 Return To', 'return_to', { list: 'travelLocationOptions' })
+        ]);
+        const returnDateTime = mobileElement('div', 'mobile-grid two travel-pair-grid');
+        appendMobileFields(returnDateTime, [
+          createMobileField('回程日期 Return Date', 'return_date', { list: 'dateOptions' }),
+          createMobileField('回程时间 Return Time', 'return_time', { list: 'timeOptions' })
+        ]);
+        travel.body.append(departurePlaces, departureDateTime, returnPlaces, returnDateTime);
+        mobileEditor.append(travel.card);
+
+        const weeks = createMobileCard('工作时间 / Working Time');
+        dailyRowIds().forEach((id, index) => {
+          const row = mobileElement('section', 'mobile-week-row');
+          const rowHead = mobileElement('div', 'mobile-week-row-head');
+          rowHead.append(mobileElement('div', 'mobile-week-name', `第 ${index + 1} 行 / Row ${index + 1}`));
+          const rowActions = mobileElement('div', 'mobile-week-actions');
+          const addButton = mobileElement('button', '', '添加行');
+          const removeButton = mobileElement('button', '', '删除行');
+          addButton.type = removeButton.type = 'button';
+          addButton.addEventListener('click', () => addDailyRowAfter(id));
+          removeButton.addEventListener('click', () => removeDailyRowById(id));
+          rowActions.append(addButton, removeButton);
+          rowHead.append(rowActions);
+          row.append(rowHead);
+          const weekDatePair = mobileElement('div', 'mobile-grid two work-date-pair-grid');
+          appendMobileFields(weekDatePair, [
+            createMobileField('星期 Week', `weekday_${id}`, { readOnly: true }),
+            createMobileField('日期 Date', `work_date_${id}`, { list: 'dateOptions' })
+          ]);
+          row.append(weekDatePair);
+          const timePair = mobileElement('div', 'mobile-grid two work-time-pair-grid');
+          appendMobileFields(timePair, [
+            createMobileField('开始时间 Start Time', `start_time_${id}`, { list: 'timeOptions' }),
+            createMobileField('结束时间 End Time', `end_time_${id}`, { list: 'timeOptions' })
+          ]);
+          row.append(timePair);
+          const reportDailyRow = [...document.querySelectorAll('tr.daily')]
+            .find(item => Number(item.dataset.rowId) === Number(id));
+          const shouldShowDailySignature = customerSignatureData.value.startsWith('data:image/')
+            && dailyRowHasEnteredInfo(reportDailyRow);
+          if (shouldShowDailySignature) {
+            const signed = mobileElement('div', 'mobile-daily-signature');
+            signed.append(mobileElement('span', '', '客户签字确认 · 已同步签名'));
+            const preview = document.createElement('img');
+            preview.src = customerSignatureData.value;
+            preview.alt = '客户签名';
+            signed.append(preview);
+            row.append(signed);
+          } else {
+            appendMobileFields(row, [
+              createMobileField('客户签字确认 Customer Signature', `confirmation_${id}`)
+            ]);
+          }
+          weeks.body.append(row);
+        });
+        mobileEditor.append(weeks.card);
+
+        const details = createMobileCard('服务工作内容 / Service Details');
+        appendMobileFields(details.body, [createMobileField('服务工作内容', 'service_details', { textarea: true })]);
+        mobileEditor.append(details.card);
+
+        const signatures = createMobileCard('报告确认与签字 / Review & Sign');
+        const signatureSummary = mobileElement('div', 'mobile-section-label');
+        const customerSigned = customerSignatureData.value.startsWith('data:image/');
+        const companySigned = companySignatureData.value.startsWith('data:image/');
+        signatureSummary.textContent = `客户：${customerSigned ? '已签字' : '未签字'}　公司：${companySigned ? '已签字' : '未签字'}`;
+        const reviewButton = mobileElement('button', 'mobile-signature-button report-preview-button', '报告预览');
+        reviewButton.type = 'button';
+        reviewButton.addEventListener('click', startSignatureReviewFlow);
+        signatures.body.append(signatureSummary, reviewButton);
+        mobileEditor.append(signatures.card);
+      }
+
+      function datalistValues(input) {
+        const list = document.getElementById(input.dataset.listId || input.getAttribute('list') || '');
+        return list ? [...list.querySelectorAll('option')].map(option => option.value).filter(Boolean) : [];
+      }
+
+      function positionFloatingPanel(panel, input, { minWidth = 120, maxWidth = 360, maxHeight = 360 } = {}) {
+        if (!panel || !input) return;
+        const rect = input.getBoundingClientRect();
+        const viewportWidth = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
+        const viewportHeight = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);
+        const margin = 8;
+        const width = Math.min(maxWidth, Math.max(minWidth, rect.width));
+        const left = Math.max(margin, Math.min(rect.left, viewportWidth - width - margin));
+        const availableBelow = viewportHeight - rect.bottom - margin;
+        const availableAbove = rect.top - margin;
+        const panelMaxHeight = Math.max(110, Math.min(maxHeight, Math.max(availableBelow, availableAbove, 110)));
+        const placeBelow = availableBelow >= Math.min(180, panelMaxHeight) || availableBelow >= availableAbove;
+        const top = placeBelow
+          ? Math.min(viewportHeight - margin - 80, rect.bottom + 4)
+          : Math.max(margin, rect.top - panelMaxHeight - 4);
+        panel.style.left = `${left}px`;
+        panel.style.right = 'auto';
+        panel.style.top = `${top}px`;
+        panel.style.bottom = 'auto';
+        panel.style.width = `${width}px`;
+        panel.style.maxHeight = `${panelMaxHeight}px`;
+      }
+
+      function positionGlobalSuggestions() {
+        if (!activeGlobalInput) return;
+        positionFloatingPanel(globalSuggestions, activeGlobalInput, {
+          minWidth: isMobileLayout() ? 150 : 120,
+          maxWidth: isMobileLayout() ? 340 : 280,
+          maxHeight: isMobileLayout() ? 340 : 220
+        });
+      }
+
+      function renderGlobalSuggestions({ showAll = false } = {}) {
+        if (!activeGlobalInput) return;
+        const query = showAll ? '' : activeGlobalInput.value.trim().toLocaleLowerCase();
+        const options = datalistValues(activeGlobalInput).filter(value => !query || value.toLocaleLowerCase().includes(query));
+        globalSuggestions.replaceChildren();
+        options.forEach(value => {
+          const button = mobileElement('button', '', value);
+          button.type = 'button';
+          button.role = 'option';
+          button.addEventListener('pointerdown', event => event.preventDefault());
+          button.addEventListener('click', () => {
+            const input = activeGlobalInput;
+            input.value = value;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+            closeGlobalSuggestions();
+            input.blur();
+          });
+          globalSuggestions.append(button);
+        });
+        positionGlobalSuggestions();
+        globalSuggestions.hidden = options.length === 0;
+      }
+
+      function openGlobalSuggestions(input, { showAll = false } = {}) {
+        if (!input?.dataset.listId && !input?.getAttribute('list')) return;
+        closeCalendarPicker();
+        activeGlobalInput = input;
+        if (input.dataset.listId === 'companyHistoryOptions') refreshCompanySuggestionDatalist();
+        renderGlobalSuggestions({ showAll });
+      }
+
+      function closeGlobalSuggestions() {
+        globalSuggestions.hidden = true;
+        activeGlobalInput = null;
+      }
+
+      function monthStart(offset = 0) {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth() + offset, 1, 12, 0, 0, 0);
+      }
+
+      function parseIsoDate(value) {
+        const match = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!match) return null;
+        const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12, 0, 0, 0);
+        return Number.isNaN(date.getTime()) ? null : date;
+      }
+
+      function monthOffsetFromCurrent(date) {
+        if (!date) return 0;
+        const now = new Date();
+        return (date.getFullYear() - now.getFullYear()) * 12 + (date.getMonth() - now.getMonth());
+      }
+
+      function calendarMonthLabel(date) {
+        const now = new Date();
+        const prefix = date.getFullYear() === now.getFullYear() ? '' : `${date.getFullYear()}年`;
+        return `${prefix}${date.getMonth() + 1}月`;
+      }
+
+      function positionCalendarPicker() {
+        if (!activeCalendarInput) return;
+        positionFloatingPanel(calendarPicker, activeCalendarInput, {
+          minWidth: Math.min(330, Math.max(280, window.innerWidth - 24)),
+          maxWidth: 390,
+          maxHeight: Math.min(520, Math.max(360, window.innerHeight - 24))
+        });
+      }
+
+      function applyCalendarDate(value) {
+        if (!activeCalendarInput) return;
+        const input = activeCalendarInput;
+        input.value = value;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        closeCalendarPicker();
+        input.blur();
+      }
+
+      function renderCalendarPicker() {
+        if (!activeCalendarInput) return;
+        calendarMonthOffset = Math.max(-1, Math.min(1, calendarMonthOffset));
+        const shownMonth = monthStart(calendarMonthOffset);
+        const selected = parseIsoDate(activeCalendarInput.value);
+        const today = new Date();
+        today.setHours(12, 0, 0, 0);
+
+        calendarPicker.replaceChildren();
+
+        const monthTabs = mobileElement('div', 'calendar-month-tabs');
+        [-1, 0, 1].forEach(offset => {
+          const date = monthStart(offset);
+          const button = mobileElement('button', offset === calendarMonthOffset ? 'active' : '', calendarMonthLabel(date));
+          button.type = 'button';
+          button.addEventListener('pointerdown', event => event.preventDefault());
+          button.addEventListener('click', () => {
+            calendarMonthOffset = offset;
+            renderCalendarPicker();
+          });
+          monthTabs.append(button);
+        });
+        calendarPicker.append(monthTabs);
+
+        const weekdayHeader = mobileElement('div', 'calendar-weekdays');
+        ['日', '一', '二', '三', '四', '五', '六'].forEach((name, index) => {
+          const cell = mobileElement('span', index === 0 || index === 6 ? 'weekend' : '', name);
+          weekdayHeader.append(cell);
+        });
+        calendarPicker.append(weekdayHeader);
+
+        const grid = mobileElement('div', 'calendar-grid');
+        const year = shownMonth.getFullYear();
+        const month = shownMonth.getMonth();
+        const leading = new Date(year, month, 1, 12).getDay();
+        const daysInMonth = new Date(year, month + 1, 0, 12).getDate();
+
+        for (let i = 0; i < leading; i += 1) {
+          const blank = mobileElement('span', 'calendar-day blank');
+          grid.append(blank);
+        }
+
+        for (let day = 1; day <= daysInMonth; day += 1) {
+          const date = new Date(year, month, day, 12, 0, 0, 0);
+          const value = isoDate(date);
+          const classes = ['calendar-day'];
+          if (date.getDay() === 0 || date.getDay() === 6) classes.push('weekend');
+          if (isoDate(date) === isoDate(today)) classes.push('today');
+          if (selected && isoDate(selected) === value) classes.push('selected');
+          const button = mobileElement('button', classes.join(' '));
+          button.type = 'button';
+          button.setAttribute('aria-label', value);
+          button.innerHTML = `<strong>${day}</strong><small>${pad(month + 1)}/${pad(day)}</small>`;
+          button.addEventListener('pointerdown', event => event.preventDefault());
+          button.addEventListener('click', () => applyCalendarDate(value));
+          grid.append(button);
+        }
+        calendarPicker.append(grid);
+        positionCalendarPicker();
+        calendarPicker.hidden = false;
+      }
+
+      function openCalendarPicker(input) {
+        if (!input) return;
+        closeGlobalSuggestions();
+        closeNaSuggestions();
+        closeSupplierSuggestions();
+        activeCalendarInput = input;
+        const selected = parseIsoDate(input.value);
+        const selectedOffset = monthOffsetFromCurrent(selected);
+        calendarMonthOffset = selectedOffset >= -1 && selectedOffset <= 1 ? selectedOffset : 0;
+        renderCalendarPicker();
+      }
+
+      function closeCalendarPicker() {
+        calendarPicker.hidden = true;
+        activeCalendarInput = null;
+      }
+
+      function syncWeekday(select) {
+        const target = document.querySelector(`[name="${select.dataset.weekday}"]`);
+        if (!target) return;
+        if (!select.value) {
+          target.value = '';
+          return;
+        }
+        const weekdays = ['星期日 SUN', '星期一 MON', '星期二 TUE', '星期三 WED', '星期四 THU', '星期五 FRI', '星期六 SAT'];
+        target.value = weekdays[new Date(`${select.value}T12:00:00`).getDay()];
+      }
+
+      function bindLinkedDate(input) {
+        if (input.dataset.weekdayBound) return;
+        input.dataset.weekdayBound = 'true';
+        input.addEventListener('input', () => syncWeekday(input));
+        input.addEventListener('change', () => syncWeekday(input));
+        syncWeekday(input);
+      }
+
+      fillDateOptions();
+      fillTimeOptions();
+      document.querySelectorAll('.date-input').forEach(input => {
+        input.removeAttribute('list');
+        input.dataset.picker = 'calendar';
+      });
+      document.querySelectorAll('.linked-date').forEach(bindLinkedDate);
+
+      const textValue = value => Array.isArray(value) ? String(value[0] || '') : String(value || '');
+
+      function closePanels() {
+        installPanel.hidden = true;
+        closeSupplierSuggestions();
+        closeNaSuggestions();
+        closeGlobalSuggestions();
+        closeCalendarPicker();
+      }
+
+      function refreshDailyLayout() {
+        const count = document.querySelectorAll('tr.daily').length;
+        const notesHeight = Math.max(8.0, DEFAULT_NOTES_HEIGHT_MM + (DEFAULT_DAILY_ROWS - count) * DAILY_ROW_HEIGHT_MM);
+        document.getElementById('serviceDetailsRow').style.height = `${notesHeight.toFixed(2)}mm`;
+        document.getElementById('addWeekRow').disabled = count >= MAX_DAILY_ROWS;
+        document.getElementById('removeWeekRow').disabled = count <= MIN_DAILY_ROWS;
+      }
+
+      function createDailyRow(id) {
+        const row = document.createElement('tr');
+        row.className = 'daily';
+        row.dataset.rowId = String(id);
+        row.innerHTML = `<td class="field-cell" colspan="3"><input class="field weekday" name="weekday_${id}" readonly aria-label="星期行 ${id}"></td>
+          <td class="field-cell" colspan="2"><input class="field date-input linked-date" name="work_date_${id}" data-weekday="weekday_${id}" data-picker="calendar" aria-label="工作日期 ${id}" autocomplete="off"></td>
+          <td class="field-cell" colspan="2"><input class="field time-input" name="start_time_${id}" list="timeOptions" aria-label="开始时间 ${id}" autocomplete="off"></td>
+          <td class="field-cell"><input class="field time-input" name="end_time_${id}" list="timeOptions" aria-label="结束时间 ${id}" autocomplete="off"></td>
+          <td class="field-cell"><input class="field" name="confirmation_${id}" aria-label="客户签字确认 ${id}"></td>`;
+        bindLinkedDate(row.querySelector('.linked-date'));
+        return row;
+      }
+
+      function addDailyRow() {
+        const count = document.querySelectorAll('tr.daily').length;
+        if (count >= MAX_DAILY_ROWS) {
+          locationStatus.textContent = `最多可保留 ${MAX_DAILY_ROWS} 个工作日；PDF 会自动分页。`;
+          return;
+        }
+        const row = createDailyRow(nextDailyRowId);
+        nextDailyRowId += 1;
+        document.getElementById('serviceDetailsRow').before(row);
+        syncDailyCustomerSignatures();
+        refreshDailyLayout();
+        scheduleLocalSave();
+        locationStatus.textContent = `已添加工作日；当前共 ${count + 1} 行，PDF 会按内容自动分页。`;
+        renderMobileEditor();
+      }
+
+      function dailyRowHasAnyUserData(row) {
+        if (!row) return false;
+        const date = row.querySelector('input[name^="work_date_"]')?.value?.trim() || '';
+        const start = row.querySelector('input[name^="start_time_"]')?.value?.trim() || '';
+        const end = row.querySelector('input[name^="end_time_"]')?.value?.trim() || '';
+        const confirmation = row.querySelector('input[name^="confirmation_"]')?.value?.trim() || '';
+        return Boolean(date || confirmation || start || end);
+      }
+
+      function addDailyRowAfter(rowId) {
+        const count = document.querySelectorAll('tr.daily').length;
+        if (count >= MAX_DAILY_ROWS) {
+          locationStatus.textContent = `最多可保留 ${MAX_DAILY_ROWS} 个工作日；PDF 会自动分页。`;
+          return;
+        }
+        const anchor = [...document.querySelectorAll('tr.daily')]
+          .find(row => Number(row.dataset.rowId) === Number(rowId));
+        const row = createDailyRow(nextDailyRowId);
+        nextDailyRowId += 1;
+        if (anchor) anchor.after(row);
+        else document.getElementById('serviceDetailsRow').before(row);
+        syncDailyCustomerSignatures();
+        refreshDailyLayout();
+        scheduleLocalSave();
+        renderMobileEditor();
+        locationStatus.textContent = '已在当前工作日后添加一行；PDF 将按内容自动分页。';
+      }
+
+      function removeDailyRowById(rowId) {
+        const rows = [...document.querySelectorAll('tr.daily')];
+        if (rows.length <= MIN_DAILY_ROWS) {
+          locationStatus.textContent = '至少需要保留一个工作日行。';
+          return;
+        }
+        const row = rows.find(item => Number(item.dataset.rowId) === Number(rowId));
+        if (!row) return;
+        if (dailyRowHasAnyUserData(row)) {
+          locationStatus.textContent = '该工作日已有输入信息，已保留；只能删除未输入信息的工作日。';
+          return;
+        }
+        row.remove();
+        refreshDailyLayout();
+        scheduleLocalSave();
+        renderMobileEditor();
+        locationStatus.textContent = '已删除当前空白工作日；已填写信息的工作日不会被删除。';
+      }
+
+      function removeDailyRow() {
+        const rows = [...document.querySelectorAll('tr.daily')];
+        if (rows.length <= MIN_DAILY_ROWS) {
+          locationStatus.textContent = '至少需要保留一个工作日行。';
+          return;
+        }
+
+        // 只允许删除完全没有填写任何信息的工作日。
+        // 从最下面开始找空白行，避免误删已经填写的工作记录。
+        const removableRow = [...rows].reverse().find(row => !dailyRowHasAnyUserData(row));
+        if (!removableRow) {
+          locationStatus.textContent = '没有可删除的空白工作日；已填写信息的工作日会自动保留。';
+          return;
+        }
+
+        removableRow.remove();
+        refreshDailyLayout();
+        scheduleLocalSave();
+        locationStatus.textContent = `已删除一个空白工作日；已填写信息的工作日均已保留。当前共 ${rows.length - 1} 行。`;
+        renderMobileEditor();
+      }
+
+      function positionSupplierSuggestions() {
+        const rect = supplierInput.getBoundingClientRect();
+        supplierSuggestions.style.left = `${rect.left}px`;
+        supplierSuggestions.style.top = `${rect.bottom + 2}px`;
+        supplierSuggestions.style.width = `${Math.max(rect.width, 150)}px`;
+      }
+
+      function renderSupplierSuggestions() {
+        const query = supplierInput.value.trim().toLocaleLowerCase();
+        const options = [...document.querySelectorAll('#supplierOptions option')]
+          .map(option => option.value)
+          .filter(value => !query || value.toLocaleLowerCase().includes(query));
+        supplierSuggestions.replaceChildren();
+        options.forEach(value => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.role = 'option';
+          button.textContent = value;
+          button.addEventListener('pointerdown', event => event.preventDefault());
+          button.addEventListener('click', () => {
+            supplierInput.value = value;
+            scheduleLocalSave();
+            supplierSuggestions.hidden = true;
+            supplierInput.setAttribute('aria-expanded', 'false');
+            supplierInput.focus();
+          });
+          supplierSuggestions.append(button);
+        });
+        positionSupplierSuggestions();
+        supplierSuggestions.hidden = options.length === 0;
+        supplierInput.setAttribute('aria-expanded', String(options.length > 0));
+      }
+
+      function closeSupplierSuggestions() {
+        supplierSuggestions.hidden = true;
+        supplierInput.setAttribute('aria-expanded', 'false');
+      }
+
+      function positionNaSuggestions() {
+        if (!activeNaInput) return;
+        const rect = activeNaInput.getBoundingClientRect();
+        naSuggestions.style.left = `${rect.left}px`;
+        naSuggestions.style.top = `${rect.bottom + 2}px`;
+        naSuggestions.style.width = `${Math.max(120, Math.min(rect.width, 220))}px`;
+      }
+
+      function closeNaSuggestions() {
+        naSuggestions.hidden = true;
+        if (activeNaInput) activeNaInput.setAttribute('aria-expanded', 'false');
+        activeNaInput = null;
+        activeNaButton = null;
+      }
+
+      function toggleNaSuggestions(input, button) {
+        if (!naSuggestions.hidden && activeNaInput === input) {
+          closeNaSuggestions();
+          return;
+        }
+        activeNaInput = input;
+        activeNaButton = button;
+        input.setAttribute('aria-expanded', 'true');
+        positionNaSuggestions();
+        naSuggestions.hidden = false;
+      }
+
+      function signaturePixelRatio() {
+        return Math.max(5, Math.min((window.devicePixelRatio || 1) * 2.2, 7));
+      }
+
+      function clearSignatureCanvas() {
+        signatureContext.save();
+        signatureContext.setTransform(1, 0, 0, 1, 0, 0);
+        signatureContext.clearRect(0, 0, signatureCanvas.width, signatureCanvas.height);
+        signatureContext.restore();
+        signatureHasInk = false;
+        signatureCanvasWrap.classList.remove('has-ink');
+        penStatus.textContent = '支持手写笔、触控和鼠标；压感笔会自动调节线条粗细';
+      }
+
+      function configureSignatureContext() {
+        const ratio = signaturePixelRatio();
+        signatureContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+        signatureContext.lineCap = 'round';
+        signatureContext.lineJoin = 'round';
+        signatureContext.strokeStyle = '#111';
+        signatureContext.fillStyle = '#111';
+      }
+
+      function drawSignatureImage(dataUrl, { contain = true } = {}) {
+        if (!dataUrl) return;
+        const image = new Image();
+        image.onload = () => {
+          const ratio = signaturePixelRatio();
+          const width = signatureCanvas.width / ratio;
+          const height = signatureCanvas.height / ratio;
+          const scale = contain ? Math.min((width * .88) / image.naturalWidth, (height * .78) / image.naturalHeight) : 1;
+          const drawWidth = contain ? image.naturalWidth * scale : width;
+          const drawHeight = contain ? image.naturalHeight * scale : height;
+          signatureContext.drawImage(image, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
+          signatureHasInk = true;
+          signatureCanvasWrap.classList.add('has-ink');
+        };
+        image.src = dataUrl;
+      }
+
+      function resizeSignatureCanvas({ preserve = true } = {}) {
+        if (signaturePadModal.hidden) return;
+        const preserved = preserve && signatureHasInk && signatureCanvas.width ? signatureCanvas.toDataURL('image/png') : '';
+        const rect = signatureCanvasWrap.getBoundingClientRect();
+        const ratio = signaturePixelRatio();
+        signatureCanvas.width = Math.max(1, Math.round(rect.width * ratio));
+        signatureCanvas.height = Math.max(1, Math.round(rect.height * ratio));
+        configureSignatureContext();
+        signatureHasInk = false;
+        signatureCanvasWrap.classList.remove('has-ink');
+        if (preserved) drawSignatureImage(preserved, { contain: false });
+      }
+
+      function openSignaturePad(party = 'customer') {
+        activeSignatureParty = party === 'company' ? 'company' : 'customer';
+        const config = signatureConfig();
+        closePanels();
+        signaturePadTitle.innerHTML = `${config.label}手写签字 <span>${config.english} signature</span>`;
+        signatureCanvas.setAttribute('aria-label', `${config.label}手写签字画布`);
+        signaturePadModal.hidden = false;
+        document.body.classList.add('signature-open');
+        requestAnimationFrame(() => {
+          resizeSignatureCanvas({ preserve: false });
+          if (config.data.value.startsWith('data:image/')) drawSignatureImage(config.data.value);
+          document.getElementById('clearSignature').focus({ preventScroll: true });
+        });
+      }
+
+      function closeSignaturePad() {
+        signatureDrawing = false;
+        signatureLastPoint = null;
+        signaturePadModal.hidden = true;
+        document.body.classList.remove('signature-open');
+        signatureConfig().entry.focus({ preventScroll: true });
+      }
+
+      function signaturePoint(event) {
+        const rect = signatureCanvas.getBoundingClientRect();
+        return {
+          x: Math.max(0, Math.min(rect.width, event.clientX - rect.left)),
+          y: Math.max(0, Math.min(rect.height, event.clientY - rect.top)),
+          pressure: event.pointerType === 'pen' && event.pressure > 0 ? event.pressure : .5,
+          pointerType: event.pointerType || 'mouse'
+        };
+      }
+
+      function signatureLineWidth(point) {
+        if (point.pointerType === 'pen') return 0.90 + point.pressure * 2.20;
+        if (point.pointerType === 'touch') return 2.40;
+        return 2.00;
+      }
+
+      function beginSignatureStroke(event) {
+        if (event.button !== undefined && event.button !== 0 && event.pointerType === 'mouse') return;
+        event.preventDefault();
+        signatureCanvas.setPointerCapture?.(event.pointerId);
+        signatureDrawing = true;
+        signatureLastPoint = signaturePoint(event);
+        signatureContext.beginPath();
+        signatureContext.arc(signatureLastPoint.x, signatureLastPoint.y, signatureLineWidth(signatureLastPoint) / 2, 0, Math.PI * 2);
+        signatureContext.fill();
+        signatureHasInk = true;
+        signatureCanvasWrap.classList.add('has-ink');
+        const device = event.pointerType === 'pen' ? '手写笔' : event.pointerType === 'touch' ? '触控' : '鼠标';
+        penStatus.textContent = `正在使用${device}签字`;
+      }
+
+      function continueSignatureStroke(event) {
+        if (!signatureDrawing) return;
+        event.preventDefault();
+        const samples = typeof event.getCoalescedEvents === 'function' ? event.getCoalescedEvents() : [event];
+        samples.forEach(sample => {
+          const point = signaturePoint(sample);
+          signatureContext.beginPath();
+          signatureContext.moveTo(signatureLastPoint.x, signatureLastPoint.y);
+          signatureContext.lineTo(point.x, point.y);
+          signatureContext.lineWidth = signatureLineWidth(point);
+          signatureContext.stroke();
+          signatureLastPoint = point;
+        });
+      }
+
+      function endSignatureStroke(event) {
+        if (!signatureDrawing) return;
+        event.preventDefault();
+        signatureDrawing = false;
+        signatureLastPoint = null;
+        try { signatureCanvas.releasePointerCapture?.(event.pointerId); } catch (_) {}
+        penStatus.textContent = '签字已记录，可继续补写或点击“保存签字”';
+      }
+
+      function croppedSignatureData() {
+        if (!signatureHasInk) return '';
+        const width = signatureCanvas.width;
+        const height = signatureCanvas.height;
+        const pixels = signatureContext.getImageData(0, 0, width, height).data;
+        let left = width;
+        let right = -1;
+        let top = height;
+        let bottom = -1;
+        for (let y = 0; y < height; y += 1) {
+          for (let x = 0; x < width; x += 1) {
+            if (pixels[(y * width + x) * 4 + 3] > 12) {
+              if (x < left) left = x;
+              if (x > right) right = x;
+              if (y < top) top = y;
+              if (y > bottom) bottom = y;
+            }
+          }
+        }
+        if (right < left || bottom < top) return '';
+        const padding = Math.round(12 * signaturePixelRatio());
+        left = Math.max(0, left - padding);
+        top = Math.max(0, top - padding);
+        right = Math.min(width - 1, right + padding);
+        bottom = Math.min(height - 1, bottom + padding);
+        const cropped = document.createElement('canvas');
+        cropped.width = right - left + 1;
+        cropped.height = bottom - top + 1;
+        cropped.getContext('2d').drawImage(signatureCanvas, left, top, cropped.width, cropped.height, 0, 0, cropped.width, cropped.height);
+
+        /* Normalize saved handwriting for the report: reduce horizontal spread and
+           thicken the alpha mask slightly at native high resolution. This changes
+           the actual PNG used by the report/PDF, not only the on-screen CSS. */
+        const ratio = signaturePixelRatio();
+        const compressedWidth = Math.max(1, Math.round(cropped.width * .76));
+        const extraPadding = Math.max(2, Math.round(7 * ratio));
+        const normalized = document.createElement('canvas');
+        normalized.width = compressedWidth + extraPadding * 2;
+        normalized.height = cropped.height + extraPadding * 2;
+        const normalizedContext = normalized.getContext('2d');
+        const radius = Math.max(2, Math.round(.65 * ratio));
+        for (let dy = -radius; dy <= radius; dy += 1) {
+          for (let dx = -radius; dx <= radius; dx += 1) {
+            if (dx * dx + dy * dy > radius * radius) continue;
+            normalizedContext.drawImage(
+              cropped,
+              0, 0, cropped.width, cropped.height,
+              extraPadding + dx, extraPadding + dy, compressedWidth, cropped.height
+            );
+          }
+        }
+        return normalized.toDataURL('image/png');
+      }
+
+      function updateSignatureDateDisplay(party) {
+        const isCompany = party === 'company';
+        const field = reportField(isCompany ? 'company_signature_date' : 'customer_signature_date');
+        const display = document.getElementById(isCompany ? 'companySignatureDateValue' : 'customerSignatureDateValue');
+        if (display) display.textContent = field?.value || '';
+      }
+
+      function syncSignatureDateDisplays() {
+        updateSignatureDateDisplay('customer');
+        updateSignatureDateDisplay('company');
+      }
+
+      function setSignatureDateToday(party) {
+        const fieldName = party === 'company' ? 'company_signature_date' : 'customer_signature_date';
+        const field = reportField(fieldName);
+        if (!field) return;
+        field.value = isoDate(new Date());
+        field.dispatchEvent(new Event('input', { bubbles: true }));
+        field.dispatchEvent(new Event('change', { bubbles: true }));
+        updateSignatureDateDisplay(party);
+      }
+
+      function signatureReviewComplete() {
+        return companySignatureData.value.startsWith('data:image/');
+      }
+
+      function updateReviewSignatureState() {
+        const customerSigned = customerSignatureData.value.startsWith('data:image/');
+        const companySigned = companySignatureData.value.startsWith('data:image/');
+        if (pdfReviewSignStatus) {
+          pdfReviewSignStatus.textContent = `客户：${customerSigned ? '已签字' : '未签字'}　公司：${companySigned ? '已签字' : '未签字'}`;
+        }
+        if (reviewCustomerSignButton) reviewCustomerSignButton.textContent = customerSigned ? '客户已签字 · 重新签字' : '客户手写签字';
+        if (reviewCompanySignButton) reviewCompanySignButton.textContent = companySigned ? '公司已签字 · 重新签字' : '公司手写签字';
+        if (generateSignedReportButton) {
+          generateSignedReportButton.disabled = !companySigned;
+          generateSignedReportButton.textContent = '生成PDF';
+        }
+      }
+
+      let pdfReviewZoom = 1;
+      let pdfReviewPinchStartDistance = 0;
+      let pdfReviewPinchStartZoom = 1;
+
+      function clampPdfReviewZoom(value) {
+        return Math.max(.70, Math.min(3.00, Number(value) || 1));
+      }
+
+      function updatePdfReviewZoomLabel() {
+        if (pdfReviewZoomResetButton) pdfReviewZoomResetButton.textContent = `${Math.round(pdfReviewZoom * 100)}%`;
+      }
+
+      function setPdfReviewZoom(value, { preserveCenter = true } = {}) {
+        const nextZoom = clampPdfReviewZoom(value);
+        const previousZoom = pdfReviewZoom || 1;
+        if (Math.abs(nextZoom - previousZoom) < .001) {
+          updatePdfReviewZoomLabel();
+          return;
+        }
+        const scroller = customerPdfReviewScroll;
+        const centerXRatio = preserveCenter && scroller.scrollWidth
+          ? (scroller.scrollLeft + scroller.clientWidth / 2) / scroller.scrollWidth
+          : .5;
+        const centerYRatio = preserveCenter && scroller.scrollHeight
+          ? (scroller.scrollTop + scroller.clientHeight / 2) / scroller.scrollHeight
+          : 0;
+        pdfReviewZoom = nextZoom;
+        customerPdfReviewPages.style.width = `${(pdfReviewZoom * 100).toFixed(1)}%`;
+        updatePdfReviewZoomLabel();
+        if (preserveCenter) {
+          requestAnimationFrame(() => {
+            scroller.scrollLeft = Math.max(0, centerXRatio * scroller.scrollWidth - scroller.clientWidth / 2);
+            scroller.scrollTop = Math.max(0, centerYRatio * scroller.scrollHeight - scroller.clientHeight / 2);
+          });
+        }
+      }
+
+      function resetPdfReviewZoom() {
+        pdfReviewZoom = 1;
+        customerPdfReviewPages.style.width = '100%';
+        updatePdfReviewZoomLabel();
+        customerPdfReviewScroll.scrollLeft = 0;
+      }
+
+      function pdfReviewTouchDistance(touches) {
+        if (!touches || touches.length < 2) return 0;
+        const dx = touches[0].clientX - touches[1].clientX;
+        const dy = touches[0].clientY - touches[1].clientY;
+        return Math.hypot(dx, dy);
+      }
+
+      function renderPdfReviewPages(generated) {
+        const urls = Array.isArray(generated?.previewImageUrls) && generated.previewImageUrls.length
+          ? generated.previewImageUrls
+          : (generated?.previewImageUrl ? [generated.previewImageUrl] : []);
+        customerPdfReviewPages.replaceChildren();
+        urls.forEach((url, index) => {
+          const image = document.createElement('img');
+          image.className = 'pdf-review-preview';
+          image.alt = `PDF 报告预览第 ${index + 1} 页`;
+          image.src = url;
+          if (index === 0) image.id = 'customerPdfReviewImage';
+          customerPdfReviewPages.append(image);
+        });
+      }
+
+      async function refreshSignatureReviewPdf() {
+        locationStatus.textContent = '正在更新签字后的完整 PDF 预览…';
+        const reviewPdf = await generateMobilePdf({ purpose: 'review' });
+        if (!reviewPdf) return;
+        latestCustomerReviewPdf = reviewPdf;
+        renderPdfReviewPages(reviewPdf);
+        customerPdfReviewScroll.scrollTop = 0;
+        updateReviewSignatureState();
+        customerPdfReviewPanel.hidden = false;
+        document.body.classList.add('pdf-review-open');
+        locationStatus.textContent = companySignatureData.value.startsWith('data:image/')
+          ? (customerSignatureData.value.startsWith('data:image/')
+              ? '客户和公司签字已完成，可以生成PDF。'
+              : '公司签字已完成，可以生成PDF；客户签字为可选。')
+          : '签字已保存；请完成公司签字后生成PDF。';
+      }
+
+      async function saveSignature() {
+        const config = signatureConfig();
+        const dataUrl = croppedSignatureData();
+        const cameFromReview = reviewSignaturePartyPending === config.party;
+        config.data.value = dataUrl;
+        if (dataUrl) {
+          config.image.src = dataUrl;
+          config.image.hidden = false;
+          config.launch.hidden = true;
+          setSignatureDateToday(config.party);
+          locationStatus.textContent = `${config.label}手写签字已保存，签字日期已自动填写为今天。`;
+        } else {
+          config.image.removeAttribute('src');
+          config.image.hidden = true;
+          config.launch.hidden = false;
+          const dateField = reportField(config.party === 'company' ? 'company_signature_date' : 'customer_signature_date');
+          if (dateField) dateField.value = '';
+          updateSignatureDateDisplay(config.party);
+          locationStatus.textContent = `${config.label}手写签字已清除。`;
+        }
+        closeSignaturePad();
+        reviewSignaturePartyPending = null;
+        syncDailyCustomerSignatures();
+        scheduleLocalSave();
+        renderMobileEditor();
+
+        if (cameFromReview) {
+          await new Promise(resolve => setTimeout(resolve, 80));
+          await refreshSignatureReviewPdf();
+        }
+      }
+
+      function dailyRowIds() {
+        return [...document.querySelectorAll('tr.daily')].map((row, index) => {
+          const linkedDate = row.querySelector('.linked-date');
+          const match = linkedDate?.name?.match(/_(\d+)$/);
+          return match ? Number(match[1]) : index + 1;
+        });
+      }
+
+      function collectLocalState() {
+        const occurrence = new Map();
+        const fields = [...document.querySelectorAll('[name]')].map(element => {
+          const index = occurrence.get(element.name) || 0;
+          occurrence.set(element.name, index + 1);
+          return {
+            name: element.name,
+            occurrence: index,
+            type: element.type || element.tagName.toLowerCase(),
+            value: element.value,
+            checked: 'checked' in element ? element.checked : undefined
+          };
+        });
+        return {
+          kind: BACKUP_KIND,
+          version: 1,
+          savedAt: new Date().toISOString(),
+          dailyRowIds: dailyRowIds(),
+          fields
+        };
+      }
+
+      function saveLocalState({ quiet = true } = {}) {
+        if (restoringLocalState) return;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(collectLocalState()));
+          if (!quiet) locationStatus.textContent = '报告数据、客户签字和公司签字已保存在当前设备。';
+        } catch (error) {
+          locationStatus.textContent = `本机自动保存失败：${error.message}`;
+        }
+      }
+
+      function scheduleLocalSave() {
+        if (restoringLocalState) return;
+        clearTimeout(localSaveTimer);
+        localSaveTimer = setTimeout(() => saveLocalState(), 180);
+      }
+
+      function rebuildDailyRows(ids) {
+        const normalized = [...new Set((Array.isArray(ids) ? ids : []).map(Number).filter(Number.isInteger))].slice(0, MAX_DAILY_ROWS);
+        const targetIds = normalized.length ? normalized : Array.from({ length: DEFAULT_DAILY_ROWS }, (_, index) => index + 1);
+        document.querySelectorAll('tr.daily').forEach(row => row.remove());
+        targetIds.forEach(id => document.getElementById('serviceDetailsRow').before(createDailyRow(id)));
+        nextDailyRowId = Math.max(...targetIds, 0) + 1;
+        refreshDailyLayout();
+      }
+
+      function dailyRowHasEnteredInfo(row) {
+        if (!row) return false;
+        const date = row.querySelector('input[name^="work_date_"]')?.value?.trim() || '';
+        const start = row.querySelector('input[name^="start_time_"]')?.value?.trim() || '';
+        const end = row.querySelector('input[name^="end_time_"]')?.value?.trim() || '';
+        return Boolean(date || start || end);
+      }
+
+      function syncDailyCustomerSignatures() {
+        const dataUrl = customerSignatureData.value;
+        const signed = dataUrl.startsWith('data:image/');
+        document.querySelectorAll('tr.daily').forEach(row => {
+          const input = row.querySelector('input[name^="confirmation_"]');
+          if (!input) return;
+          const cell = input.closest('td');
+          if (!cell) return;
+          const signedForRow = signed && dailyRowHasEnteredInfo(row);
+          cell.classList.add('daily-confirmation-cell');
+          let image = cell.querySelector('.daily-confirmation-signature');
+          if (!image) {
+            image = document.createElement('img');
+            image.className = 'daily-confirmation-signature';
+            image.alt = '客户手写签字确认';
+            cell.append(image);
+          }
+          if (signedForRow) {
+            if (image.src !== dataUrl) image.src = dataUrl;
+            image.hidden = false;
+          } else {
+            image.hidden = true;
+            image.removeAttribute('src');
+          }
+          input.classList.toggle('daily-confirmation-with-signature', signedForRow);
+        });
+      }
+
+      function renderStoredSignatures() {
+        ['customer', 'company'].forEach(party => {
+          const config = signatureConfig(party);
+          const dataUrl = config.data.value;
+          if (dataUrl.startsWith('data:image/')) {
+            config.image.src = dataUrl;
+            config.image.hidden = false;
+            config.launch.hidden = true;
+          } else {
+            config.data.value = '';
+            config.image.removeAttribute('src');
+            config.image.hidden = true;
+            config.launch.hidden = false;
+          }
+        });
+        syncDailyCustomerSignatures();
+      }
+
+      function applyLocalState(state, { imported = false } = {}) {
+        if (!state || state.kind !== BACKUP_KIND || !Array.isArray(state.fields)) throw new Error('不是有效的服务报告备份文件');
+        restoringLocalState = true;
+        try {
+          rebuildDailyRows(state.dailyRowIds);
+          const grouped = new Map();
+          document.querySelectorAll('[name]').forEach(element => {
+            if (!grouped.has(element.name)) grouped.set(element.name, []);
+            grouped.get(element.name).push(element);
+          });
+          state.fields.forEach(record => {
+            const element = grouped.get(record.name)?.[record.occurrence || 0];
+            if (!element) return;
+            if ('checked' in element && typeof record.checked === 'boolean') element.checked = record.checked;
+            if (typeof record.value === 'string') element.value = record.value;
+          });
+          document.querySelectorAll('.linked-date').forEach(syncWeekday);
+          renderStoredSignatures();
+          refreshDailyLayout();
+        } finally {
+          restoringLocalState = false;
+        }
+        rememberCompanyHistory(companyField.value, addressField.value);
+        saveLocalState();
+        const dateText = state.savedAt ? new Date(state.savedAt).toLocaleString('zh-CN') : '未知时间';
+        locationStatus.textContent = imported ? `备份已导入；原保存时间：${dateText}` : `已恢复当前设备上 ${dateText} 保存的报告。`;
+        renderMobileEditor();
+      }
+
+      function restoreLocalState() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (!stored) {
+          applyReportDefaults();
+          saveLocalState();
+          refreshDailyLayout();
+          locationStatus.textContent = '已载入新报告默认值；HTTPS · PWA · OFFLINE READY。';
+          return false;
+        }
+        try {
+          applyLocalState(JSON.parse(stored));
+          return true;
+        } catch (error) {
+          console.warn('Local report restore failed', error);
+          applyReportDefaults();
+          refreshDailyLayout();
+          locationStatus.textContent = '未能恢复旧数据；当前报告仍可正常填写。';
+          return false;
+        }
+      }
+
+      function exportLocalBackup() {
+        const state = collectLocalState();
+        saveLocalState();
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `service-report-backup-${isoDate(new Date())}.json`;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        locationStatus.textContent = '本机报告备份已导出。';
+      }
+
+      async function importLocalBackup(file) {
+        if (!file) return;
+        const state = JSON.parse(await file.text());
+        applyLocalState(state, { imported: true });
+      }
+
+      function clearLocalReport() {
+        if (!confirm('确定清空当前报告全部数据和签字吗？')) return;
+
+        clearTimeout(localSaveTimer);
+        closePanels();
+        closeSupplierSuggestions();
+        closeGlobalSuggestions();
+        if (!signaturePadModal.hidden) closeSignaturePad();
+
+        customerPdfReviewPanel.hidden = true;
+        document.body.classList.remove('pdf-review-open');
+        latestCustomerReviewPdf = null;
+        customerPdfReviewPages.replaceChildren();
+
+        restoringLocalState = true;
+        try {
+          // 恢复默认工作日行数，但不保留任何旧输入内容。
+          rebuildDailyRows([]);
+
+          // 只清空“报告数据”。datalist、按钮、日历、时间菜单、PWA 缓存等功能配置不受影响。
+          document.querySelectorAll('[name]').forEach(element => {
+            if (element.matches('input[type=\"checkbox\"], input[type=\"radio\"]')) {
+              element.checked = false;
+            } else if ('value' in element) {
+              element.value = '';
+            }
+          });
+
+          applyReportDefaults();
+          renderStoredSignatures();
+          syncSignatureDateDisplays();
+          refreshDailyLayout();
+          resetPdfReviewZoom();
+        } finally {
+          restoringLocalState = false;
+        }
+
+        // 用一份“空白报告状态”替换旧缓存，防止返回页面时旧数据再次恢复。
+        localStorage.removeItem(STORAGE_KEY);
+        saveLocalState();
+        renderMobileEditor();
+        syncMobileControlsFromReport();
+        refreshCompanySuggestionDatalist();
+        locationStatus.textContent = '已清空本次报告数据和两处签字，并恢复默认值；公司历史下拉、日期/时间、PDF 和离线功能均保留。';
+      }
+
+      async function showInstallPrompt() {
+        closePanels();
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          return;
+        }
+        installPanel.hidden = false;
+      }
+
+      function closeCustomerPdfReview() {
+        saveLocalState();
+        customerPdfReviewPanel.hidden = true;
+        document.body.classList.remove('pdf-review-open');
+        syncMobileControlsFromReport();
+      }
+
+
+      async function startSignatureReviewFlow() {
+        closePanels();
+        closeSupplierSuggestions();
+        closeGlobalSuggestions();
+        if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+        saveLocalState();
+        locationStatus.textContent = '正在生成完整 PDF 报告预览…';
+        const reviewPdf = await generateMobilePdf({ purpose: 'review' });
+        if (!reviewPdf) return;
+        latestCustomerReviewPdf = reviewPdf;
+        renderPdfReviewPages(reviewPdf);
+        resetPdfReviewZoom();
+        customerPdfReviewScroll.scrollTop = 0;
+        updateReviewSignatureState();
+        customerPdfReviewPanel.hidden = false;
+        document.body.classList.add('pdf-review-open');
+        locationStatus.textContent = '请完整查看报告，然后由客户和公司双方在此预览流程中完成签字。';
+      }
+
+      function beginSignatureAfterReview(party) {
+        if (!latestCustomerReviewPdf) return;
+        closeCustomerPdfReview();
+        reviewSignaturePartyPending = party === 'company' ? 'company' : 'customer';
+        openSignaturePad(reviewSignaturePartyPending);
+      }
+
+      function cancelSignatureAndReturnIfReviewing() {
+        const shouldReturnToReview = Boolean(reviewSignaturePartyPending && latestCustomerReviewPdf);
+        reviewSignaturePartyPending = null;
+        closeSignaturePad();
+        if (shouldReturnToReview) {
+          updateReviewSignatureState();
+          customerPdfReviewPanel.hidden = false;
+          document.body.classList.add('pdf-review-open');
+        }
+      }
+
+      async function generateFinalSignedReport() {
+        if (!signatureReviewComplete()) {
+          locationStatus.textContent = '请先完成公司签字；客户签字为可选。';
+          updateReviewSignatureState();
+          return;
+        }
+        /* Flush all report fields and both signatures before leaving the review layer.
+           This guarantees that returning from the PDF viewer restores the completed report. */
+        saveLocalState();
+        closeCustomerPdfReview();
+        locationStatus.textContent = '公司签字已完成，正在生成PDF…';
+        const generated = await generateMobilePdf({ purpose: 'final' });
+        if (generated) saveLocalState();
+      }
+
+      function openLatestGeneratedPdf() {
+        if (!latestGeneratedPdf?.pdfUrl) return;
+        saveLocalState();
+        /* Open the PDF separately so the report app remains alive with all entered data. */
+        const link = document.createElement('a');
+        link.href = latestGeneratedPdf.pdfUrl;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        document.body.append(link);
+        link.click();
+        link.remove();
+      }
+
+      function downloadLatestGeneratedPdf() {
+        if (!latestGeneratedPdf?.pdfUrl) return;
+        const link = document.createElement('a');
+        link.href = latestGeneratedPdf.pdfUrl;
+        link.download = latestGeneratedPdf.fileName;
+        document.body.append(link);
+        link.click();
+        link.remove();
+      }
+
+      async function shareLatestGeneratedPdf() {
+        if (!latestGeneratedPdf) return;
+        try {
+          const file = new File([latestGeneratedPdf.blob], latestGeneratedPdf.fileName, { type: 'application/pdf' });
+          await navigator.share({ files: [file], title: latestGeneratedPdf.fileName });
+          pdfReadyPanel.hidden = true;
+          locationStatus.textContent = 'PDF 已通过系统分享菜单发送或保存。';
+        } catch (error) {
+          if (error?.name !== 'AbortError') {
+            pdfReadyMessage.textContent = '系统未能直接发送此文件。请点击“打开 PDF”，再使用 PDF 页面中的分享按钮；也可点击“下载 PDF”保存到文件。';
+            locationStatus.textContent = '直接分享失败，已提供打开和下载方式。';
+          }
+        }
+      }
+      companyField.addEventListener('change', applyStoredCompanyAddress);
+      companyField.addEventListener('blur', () => { applyStoredCompanyAddress(); rememberCompanyHistory(companyField.value, addressField.value); });
+      document.getElementById('closeInstall').addEventListener('click', () => { installPanel.hidden = true; });
+      document.getElementById('installApp').addEventListener('click', showInstallPrompt);
+      openGeneratedPdfButton.addEventListener('click', openLatestGeneratedPdf);
+      shareGeneratedPdfButton.addEventListener('click', shareLatestGeneratedPdf);
+      downloadGeneratedPdfButton.addEventListener('click', downloadLatestGeneratedPdf);
+      document.getElementById('closePdfReady').addEventListener('click', () => { pdfReadyPanel.hidden = true; });
+      reviewCustomerSignButton.addEventListener('click', () => beginSignatureAfterReview('customer'));
+      reviewCompanySignButton.addEventListener('click', () => beginSignatureAfterReview('company'));
+      pdfReviewZoomOutButton?.addEventListener('click', () => setPdfReviewZoom(pdfReviewZoom - .25));
+      pdfReviewZoomResetButton?.addEventListener('click', () => setPdfReviewZoom(1));
+      pdfReviewZoomInButton?.addEventListener('click', () => setPdfReviewZoom(pdfReviewZoom + .25));
+      customerPdfReviewScroll.addEventListener('touchstart', event => {
+        if (event.touches.length !== 2) return;
+        pdfReviewPinchStartDistance = pdfReviewTouchDistance(event.touches);
+        pdfReviewPinchStartZoom = pdfReviewZoom;
+      }, { passive: true });
+      customerPdfReviewScroll.addEventListener('touchmove', event => {
+        if (event.touches.length !== 2 || !pdfReviewPinchStartDistance) return;
+        const distance = pdfReviewTouchDistance(event.touches);
+        if (!distance) return;
+        event.preventDefault();
+        setPdfReviewZoom(pdfReviewPinchStartZoom * (distance / pdfReviewPinchStartDistance), { preserveCenter: true });
+      }, { passive: false });
+      customerPdfReviewScroll.addEventListener('touchend', event => {
+        if (event.touches.length < 2) pdfReviewPinchStartDistance = 0;
+      }, { passive: true });
+      generateSignedReportButton.addEventListener('click', generateFinalSignedReport);
+      document.getElementById('closeCustomerPdfReview').addEventListener('click', closeCustomerPdfReview);
+      document.getElementById('backFromCustomerPdfReview').addEventListener('click', closeCustomerPdfReview);
+      document.getElementById('exportBackup').addEventListener('click', exportLocalBackup);
+      document.getElementById('importBackup').addEventListener('click', () => {
+        const picker = document.getElementById('importBackupFile');
+        picker.value = '';
+        picker.click();
+      });
+      document.getElementById('importBackupFile').addEventListener('change', event => {
+        importLocalBackup(event.target.files?.[0]).catch(error => {
+          locationStatus.textContent = `备份导入失败：${error.message}`;
+        });
+      });
+      document.getElementById('clearLocalData').addEventListener('click', clearLocalReport);
+      document.getElementById('addWeekRow').addEventListener('click', addDailyRow);
+      document.getElementById('removeWeekRow').addEventListener('click', removeDailyRow);
+      [['customer', customerSignatureEntry], ['company', companySignatureEntry]].forEach(([, entry]) => {
+        entry.addEventListener('click', startSignatureReviewFlow);
+        entry.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            startSignatureReviewFlow();
+          }
+        });
+      });
+      signatureCanvas.addEventListener('pointerdown', beginSignatureStroke);
+      signatureCanvas.addEventListener('pointermove', continueSignatureStroke);
+      signatureCanvas.addEventListener('pointerup', endSignatureStroke);
+      signatureCanvas.addEventListener('pointercancel', endSignatureStroke);
+      document.getElementById('clearSignature').addEventListener('click', clearSignatureCanvas);
+      document.getElementById('saveSignature').addEventListener('click', saveSignature);
+      document.getElementById('cancelSignature').addEventListener('click', cancelSignatureAndReturnIfReviewing);
+      document.getElementById('closeSignaturePad').addEventListener('click', cancelSignatureAndReturnIfReviewing);
+      supplierInput.addEventListener('focus', renderSupplierSuggestions);
+      supplierInput.addEventListener('input', renderSupplierSuggestions);
+      supplierDropdown.addEventListener('click', () => {
+        if (supplierSuggestions.hidden) renderSupplierSuggestions();
+        else closeSupplierSuggestions();
+      });
+      naDropdownPairs.forEach(([input, button]) => {
+        if (!input || !button) return;
+        button.addEventListener('click', () => toggleNaSuggestions(input, button));
+      });
+      naSuggestions.querySelector('button').addEventListener('pointerdown', event => event.preventDefault());
+      naSuggestions.querySelector('button').addEventListener('click', () => {
+        if (!activeNaInput) return;
+        const target = activeNaInput;
+        target.value = 'N/A';
+        scheduleLocalSave();
+        closeNaSuggestions();
+        target.focus();
+      });
+      document.addEventListener('pointerdown', event => {
+        if (!supplierSuggestions.contains(event.target) && event.target !== supplierInput && event.target !== supplierDropdown) closeSupplierSuggestions();
+        if (!naSuggestions.contains(event.target) && !naDropdownPairs.some(([, button]) => event.target === button)) closeNaSuggestions();
+        if (!globalSuggestions.contains(event.target) && event.target !== activeGlobalInput && !event.target.closest?.('.mobile-dropdown-toggle')) closeGlobalSuggestions();
+        if (!calendarPicker.contains(event.target) && event.target !== activeCalendarInput && !event.target.closest?.('[data-picker="calendar"]') && !event.target.closest?.('.mobile-dropdown-toggle')) closeCalendarPicker();
+      });
+      document.addEventListener('focusin', event => {
+        if (event.target.matches?.('input.date-input, input[data-picker="calendar"]')) {
+          event.target.removeAttribute('list');
+          openCalendarPicker(event.target);
+          return;
+        }
+        if (isMobileLayout() && event.target.closest?.('#mobileEditor') && event.target.matches?.('input[data-list-id]')) {
+          if (event.target.dataset.listId === 'dateOptions') openCalendarPicker(event.target);
+          else openGlobalSuggestions(event.target, { showAll: true });
+        }
+      });
+      document.addEventListener('input', event => {
+        if (event.target.matches?.('[name]')) scheduleLocalSave();
+        if (event.target.closest?.('tr.daily') && /^(work_date|start_time|end_time)_/.test(event.target.name || '')) {
+          syncDailyCustomerSignatures();
+        }
+        if (event.target === activeGlobalInput) renderGlobalSuggestions();
+      });
+      document.addEventListener('change', event => {
+        if (event.target.matches?.('[name]')) scheduleLocalSave();
+        if (event.target.closest?.('tr.daily') && /^(work_date|start_time|end_time)_/.test(event.target.name || '')) {
+          syncDailyCustomerSignatures();
+        }
+      });
+      window.addEventListener('resize', () => { if (!supplierSuggestions.hidden) positionSupplierSuggestions(); });
+      window.addEventListener('scroll', () => { if (!supplierSuggestions.hidden) positionSupplierSuggestions(); }, true);
+      window.addEventListener('resize', () => {
+        if (!naSuggestions.hidden) positionNaSuggestions();
+        if (!globalSuggestions.hidden) positionGlobalSuggestions();
+        if (!calendarPicker.hidden) positionCalendarPicker();
+        if (!signaturePadModal.hidden) resizeSignatureCanvas();
+      });
+      window.addEventListener('scroll', () => { if (!naSuggestions.hidden) positionNaSuggestions(); }, true);
+      window.addEventListener('scroll', () => { if (!globalSuggestions.hidden) positionGlobalSuggestions(); }, true);
+      window.addEventListener('scroll', () => { if (!calendarPicker.hidden) positionCalendarPicker(); }, true);
+      window.addEventListener('orientationchange', () => {
+        if (!signaturePadModal.hidden) setTimeout(() => resizeSignatureCanvas(), 120);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        if (!signaturePadModal.hidden) cancelSignatureAndReturnIfReviewing();
+        else if (!customerPdfReviewPanel.hidden) closeCustomerPdfReview();
+        else closePanels();
+      });
+
+      window.addEventListener('beforeinstallprompt', event => {
+        event.preventDefault();
+        deferredInstallPrompt = event;
+        locationStatus.textContent = '此设备支持安装：点击“安装应用”即可添加到主屏幕。';
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        installPanel.hidden = true;
+        locationStatus.textContent = '应用已安装，可从主屏幕全屏打开并离线填写报告。';
+      });
+      window.addEventListener('beforeunload', () => saveLocalState());
+
+      function withTimeout(promise, milliseconds, message) {
+        let timer;
+        return Promise.race([
+          promise,
+          new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(message)), milliseconds); })
+        ]).finally(() => clearTimeout(timer));
+      }
+
+      async function publishGeneratedPdf(blob, fileName) {
+        const blobUrl = URL.createObjectURL(blob);
+        if (!('caches' in window) || location.protocol === 'file:') return { pdfUrl: blobUrl, blobUrl, cached: false };
+        try {
+          const cache = await caches.open('service-report-generated-pdf-v1');
+          const previous = await cache.keys();
+          await Promise.all(previous.map(request => cache.delete(request)));
+          const pdfUrl = new URL(`./generated-service-report-${Date.now()}.pdf`, location.href).href;
+          const headers = new Headers({
+            'Content-Type': 'application/pdf',
+            'Content-Disposition': `inline; filename*=UTF-8''${encodeURIComponent(fileName)}`,
+            'Cache-Control': 'private, max-age=86400'
+          });
+          await cache.put(pdfUrl, new Response(blob, { status: 200, headers }));
+          return { pdfUrl, blobUrl, cached: true };
+        } catch (error) {
+          console.warn('Generated PDF cache unavailable', error);
+          return { pdfUrl: blobUrl, blobUrl, cached: false };
+        }
+      }
+
+      function safePdfFilePart(value, fallback = '') {
+        const cleaned = String(value || '')
+          .trim()
+          .replace(/[\\/:*?"<>|]/g, '-')
+          .replace(/\s+/g, ' ')
+          .replace(/[. ]+$/g, '')
+          .slice(0, 80);
+        return cleaned || fallback;
+      }
+
+      function updateBasePdfMeta() {
+        const dateValue = document.getElementById('printDateValue');
+        if (dateValue) dateValue.textContent = isoDate(new Date());
+        const pageNumber = reportPage.querySelector('.page-number');
+        if (pageNumber) pageNumber.textContent = '1 of 1';
+      }
+
+      function reportRowHeightMm(row) {
+        if (!row) return 0;
+        if (row.classList.contains('daily')) return DAILY_ROW_HEIGHT_MM;
+        const heights = {
+          r1: 8.03, r2: 7.99, r3: 7.73, r4: 7.80, r5: 10.64,
+          r6: 7.81, r7: 8.50, r8: 8.50, r9: 17.00, r10: 10.60,
+          r11: 8.03, r12: 7.97, r13: 12.00, r20: DEFAULT_NOTES_HEIGHT_MM,
+          r21: PDF_SIGNATURE_HEIGHT_MM
+        };
+        for (const [name, height] of Object.entries(heights)) {
+          if (row.classList.contains(name)) return height;
+        }
+        return 0;
+      }
+
+      function measureNotesHeightMm(text, { minimum = 10 } = {}) {
+        const probe = document.createElement('div');
+        probe.style.cssText = [
+          'position:absolute','left:-10000px','top:0','width:178.36mm','box-sizing:border-box',
+          'padding:2.2mm','font:9.5pt/1.42 Arial,Microsoft YaHei,sans-serif','white-space:pre-wrap',
+          'overflow-wrap:anywhere','word-break:break-word','visibility:hidden'
+        ].join(';');
+        probe.textContent = text || ' ';
+        document.body.append(probe);
+        const mm = probe.getBoundingClientRect().height / (96 / 25.4);
+        probe.remove();
+        return Math.max(minimum, mm + .8);
+      }
+
+      function splitNotesTextForHeight(text, maxHeightMm) {
+        const source = String(text || '');
+        if (!source) return { head: '', tail: '' };
+        let low = 1;
+        let high = source.length;
+        let best = 1;
+        while (low <= high) {
+          const mid = Math.floor((low + high) / 2);
+          const candidate = source.slice(0, mid);
+          if (measureNotesHeightMm(candidate, { minimum: 0 }) <= maxHeightMm) {
+            best = mid;
+            low = mid + 1;
+          } else {
+            high = mid - 1;
+          }
+        }
+        if (best < source.length) {
+          const preferred = Math.max(
+            source.lastIndexOf('\n', best),
+            source.lastIndexOf(' ', best),
+            source.lastIndexOf('，', best),
+            source.lastIndexOf('。', best),
+            source.lastIndexOf('；', best)
+          );
+          if (preferred > Math.max(1, Math.floor(best * .65))) best = preferred + 1;
+        }
+        return { head: source.slice(0, best), tail: source.slice(best) };
+      }
+
+      function buildPdfPagePlans() {
+        const tbody = reportPage.querySelector('.report-table tbody');
+        const allRows = [...tbody.children];
+        const staticRows = allRows.filter(row => {
+          if (row.classList.contains('daily') || row.id === 'serviceDetailsRow' || row.classList.contains('r21')) return false;
+          return true;
+        });
+        const dailyRows = allRows.filter(row => row.classList.contains('daily'));
+        const workHeader = allRows.find(row => row.classList.contains('r13'));
+        const notesRow = document.getElementById('serviceDetailsRow');
+        const signatureRow = allRows.find(row => row.classList.contains('r21'));
+        const serviceText = reportField('service_details')?.value || '';
+
+        const pages = [];
+        const makePage = () => ({ items: [], height: 0 });
+        let page = makePage();
+        pages.push(page);
+        staticRows.forEach(row => {
+          const height = reportRowHeightMm(row);
+          page.items.push({ row, height });
+          page.height += height;
+        });
+
+        const startDailyContinuation = () => {
+          page = makePage();
+          pages.push(page);
+          if (workHeader) {
+            page.items.push({ row: workHeader, height: PDF_CONTINUATION_HEADER_HEIGHT_MM, repeat: true });
+            page.height += PDF_CONTINUATION_HEADER_HEIGHT_MM;
+          }
+        };
+
+        dailyRows.forEach(row => {
+          if (page.height + DAILY_ROW_HEIGHT_MM > PDF_TABLE_MAX_HEIGHT_MM) startDailyContinuation();
+          page.items.push({ row, height: DAILY_ROW_HEIGHT_MM });
+          page.height += DAILY_ROW_HEIGHT_MM;
+        });
+
+        let notesRemaining = serviceText;
+        let fullNotesHeight = Math.max(DEFAULT_NOTES_HEIGHT_MM, measureNotesHeightMm(notesRemaining, { minimum: DEFAULT_NOTES_HEIGHT_MM }));
+        const remainingOnCurrent = PDF_TABLE_MAX_HEIGHT_MM - page.height;
+
+        if (fullNotesHeight + PDF_SIGNATURE_HEIGHT_MM <= remainingOnCurrent + .15) {
+          // 单页报告时让“服务工作内容”自动占满剩余高度，使表格完整填充 A4 可用区域；
+          // 多页报告仍按内容自然高度排版，避免把续页无意义拉长。
+          const notesHeight = pages.length === 1
+            ? Math.max(fullNotesHeight, remainingOnCurrent - PDF_SIGNATURE_HEIGHT_MM)
+            : fullNotesHeight;
+          page.items.push({ row: notesRow, height: notesHeight, notesText: notesRemaining });
+          page.height += notesHeight;
+          page.items.push({ row: signatureRow, height: PDF_SIGNATURE_HEIGHT_MM });
+          page.height += PDF_SIGNATURE_HEIGHT_MM;
+          return pages;
+        }
+
+        // Keep the service-details block together when possible; move it to the next page
+        // rather than squeezing it into a tiny remainder at the bottom of page 1.
+        page = makePage();
+        pages.push(page);
+
+        while (notesRemaining) {
+          const availableWithSignature = PDF_TABLE_MAX_HEIGHT_MM - page.height - PDF_SIGNATURE_HEIGHT_MM;
+          const remainingNatural = measureNotesHeightMm(notesRemaining, { minimum: DEFAULT_NOTES_HEIGHT_MM });
+          if (remainingNatural <= availableWithSignature + .15) {
+            const noteHeight = Math.max(DEFAULT_NOTES_HEIGHT_MM, remainingNatural);
+            page.items.push({ row: notesRow, height: noteHeight, notesText: notesRemaining });
+            page.height += noteHeight;
+            notesRemaining = '';
+            break;
+          }
+
+          const maxChunkHeight = PDF_TABLE_MAX_HEIGHT_MM - page.height;
+          if (maxChunkHeight < 20) {
+            page = makePage();
+            pages.push(page);
+            continue;
+          }
+          const chunk = splitNotesTextForHeight(notesRemaining, maxChunkHeight - 1);
+          const chunkText = chunk.head || notesRemaining.slice(0, 1);
+          const chunkHeight = Math.min(maxChunkHeight, Math.max(12, measureNotesHeightMm(chunkText, { minimum: 12 })));
+          page.items.push({ row: notesRow, height: chunkHeight, notesText: chunkText, continuation: true });
+          page.height += chunkHeight;
+          notesRemaining = chunk.tail || notesRemaining.slice(chunkText.length);
+          if (notesRemaining) {
+            page = makePage();
+            pages.push(page);
+          }
+        }
+
+        if (!serviceText) {
+          const noteHeight = DEFAULT_NOTES_HEIGHT_MM;
+          if (page.height + noteHeight + PDF_SIGNATURE_HEIGHT_MM > PDF_TABLE_MAX_HEIGHT_MM) {
+            page = makePage();
+            pages.push(page);
+          }
+          page.items.push({ row: notesRow, height: noteHeight, notesText: '' });
+          page.height += noteHeight;
+        }
+
+        if (page.height + PDF_SIGNATURE_HEIGHT_MM > PDF_TABLE_MAX_HEIGHT_MM) {
+          page = makePage();
+          pages.push(page);
+        }
+        page.items.push({ row: signatureRow, height: PDF_SIGNATURE_HEIGHT_MM });
+        page.height += PDF_SIGNATURE_HEIGHT_MM;
+        return pages.filter(item => item.items.length);
+      }
+
+      function syncClonedControls(source, clone) {
+        const sourceControls = source.querySelectorAll('input, textarea, select');
+        const cloneControls = clone.querySelectorAll('input, textarea, select');
+        sourceControls.forEach((control, index) => {
+          const target = cloneControls[index];
+          if (!target) return;
+          if ('checked' in control) target.checked = control.checked;
+          if ('value' in control) target.value = control.value;
+        });
+      }
+
+      function makePdfRowClone(item, doc) {
+        const clone = item.row.cloneNode(true);
+        syncClonedControls(item.row, clone);
+        clone.style.height = `${item.height.toFixed(2)}mm`;
+        if (item.row.id === 'serviceDetailsRow' || item.row.classList.contains('r20')) {
+          clone.removeAttribute('id');
+          const textarea = clone.querySelector('.notes-field');
+          if (textarea) {
+            const mirror = doc.createElement('div');
+            mirror.className = 'field notes-field';
+            mirror.textContent = item.notesText ?? '';
+            mirror.style.cssText = 'display:block;width:100%;height:100%;box-sizing:border-box;padding:2.2mm;font-size:9.5pt;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overflow:hidden;color:#000;background:transparent;';
+            textarea.replaceWith(mirror);
+          }
+        }
+        return clone;
+      }
+
+      function buildPdfPageElement(plan, pageIndex, totalPages) {
+        const page = reportPage.cloneNode(true);
+        page.removeAttribute('id');
+        page.classList.add('pdf-generated-page');
+        page.style.display = 'block';
+        page.style.position = 'relative';
+        page.style.margin = '0';
+        page.style.boxShadow = 'none';
+        page.style.transform = 'none';
+        const table = page.querySelector('table.report-table');
+        const tbody = table.querySelector('tbody');
+        tbody.replaceChildren(...plan.items.map(item => makePdfRowClone(item, page.ownerDocument)));
+        table.style.height = `${Math.max(1, plan.height).toFixed(2)}mm`;
+        const tableWrap = page.querySelector('.table-wrap');
+        tableWrap.style.height = `${Math.max(1, plan.height).toFixed(2)}mm`;
+        page.querySelectorAll('.cell-action, .signature-launch').forEach(element => element.remove());
+        const printMeta = page.querySelector('.print-date-meta');
+        if (printMeta) printMeta.innerHTML = `print date_<strong>${isoDate(new Date())}</strong>`;
+        const pageNumber = page.querySelector('.page-number');
+        if (pageNumber) pageNumber.textContent = `${pageIndex + 1} of ${totalPages}`;
+        return page;
+      }
+
+      async function renderPdfPagesToImages(scale) {
+        const plans = buildPdfPagePlans();
+        const host = document.createElement('div');
+        host.className = 'pdf-export-host';
+        document.body.append(host);
+        const urls = [];
+        try {
+          for (let index = 0; index < plans.length; index += 1) {
+            const page = buildPdfPageElement(plans[index], index, plans.length);
+            host.replaceChildren(page);
+            await Promise.all([...page.querySelectorAll('img')].map(image => image.decode?.().catch(() => {}) || Promise.resolve()));
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            const canvas = await withTimeout(window.html2canvas(page, {
+              scale,
+              backgroundColor: '#ffffff',
+              useCORS: true,
+              logging: false,
+              width: Math.ceil(page.offsetWidth),
+              height: Math.ceil(page.offsetHeight),
+              windowWidth: Math.max(1200, Math.ceil(page.offsetWidth) + 120),
+              windowHeight: Math.max(1400, Math.ceil(page.offsetHeight) + 120),
+              scrollX: 0,
+              scrollY: 0
+            }), 45000, `第 ${index + 1} 页绘制超时，请关闭其他应用后重试`);
+            urls.push(canvas.toDataURL('image/png'));
+            canvas.width = 1;
+            canvas.height = 1;
+          }
+        } finally {
+          host.remove();
+        }
+        return urls;
+      }
+
+      async function generateMobilePdf({ purpose = 'final' } = {}) {
+        syncDailyCustomerSignatures();
+        const signedImages = [...reportPage.querySelectorAll('img.daily-confirmation-signature:not([hidden])')];
+        await Promise.all(signedImages.map(image => image.decode?.().catch(() => {}) || Promise.resolve()));
+        const exportButton = document.getElementById('exportPdf');
+        const firstDate = document.querySelector('.linked-date')?.value || isoDate(new Date());
+        const companyNameForFile = safePdfFilePart(companyField?.value, '售后服务工作时间表');
+        const fileName = `${companyNameForFile}-服务报告-${safePdfFilePart(firstDate, isoDate(new Date()))}.pdf`;
+        const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        pdfReadyPanel.hidden = true;
+        exportButton.disabled = true;
+        exportButton.setAttribute('aria-busy', 'true');
+        document.title = fileName.replace(/\.pdf$/i, '');
+        locationStatus.textContent = '正在生成 PDF（1/3）：准备 A4 报告…';
+        document.body.classList.add('pdf-rendering');
+        try {
+          if (typeof window.html2canvas !== 'function' || !window.jspdf?.jsPDF) {
+            throw new Error('PDF 组件未加载，请先联网打开一次本应用以完成离线缓存。');
+          }
+          if (document.fonts?.ready) {
+            await withTimeout(document.fonts.ready, 2500, '字体准备超时').catch(() => {});
+          }
+          await new Promise(resolve => setTimeout(resolve, 80));
+          updateBasePdfMeta();
+          locationStatus.textContent = '正在生成 PDF（2/3）：自动分页并绘制报告…';
+          const scale = isIOS ? 3.15 : Math.min(3.4, Math.max(2.7, (window.devicePixelRatio || 2) * 1.10));
+          const previewImageUrls = await renderPdfPagesToImages(scale);
+          if (!previewImageUrls.length) throw new Error('未生成任何 PDF 页面');
+          locationStatus.textContent = `正在生成 PDF（3/3）：封装 ${previewImageUrls.length} 页 A4 文件…`;
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+          pdf.setProperties({
+            title: document.title,
+            subject: '售后服务工作时间表/报告',
+            creator: 'Private Offline Service Report PWA'
+          });
+          previewImageUrls.forEach((imageUrl, index) => {
+            if (index > 0) pdf.addPage('a4', 'portrait');
+            pdf.addImage(imageUrl, 'PNG', 0, 0, 210, 297, undefined, 'FAST');
+          });
+          const previewImageUrl = previewImageUrls[0];
+          const blob = pdf.output('blob');
+          window.__lastGeneratedPdfBlob = blob;
+          const { pdfUrl, blobUrl, cached } = await publishGeneratedPdf(blob, fileName);
+          window.__lastGeneratedPdfUrl = pdfUrl;
+          const generated = { blob, pdfUrl, blobUrl, fileName, cached, previewImageUrl, previewImageUrls };
+
+          if (purpose === 'review') {
+            latestCustomerReviewPdf = generated;
+            locationStatus.textContent = '客户签字前 PDF 预览已生成。';
+          } else {
+            locationStatus.textContent = 'PDF 已生成，请选择分享、打开或下载。';
+            latestGeneratedPdf = generated;
+            pdfReadyMessage.textContent = `文件已生成（${Math.max(1, Math.round(blob.size / 1024))} KB）。请点击“分享/发送 PDF”；如系统不支持，可打开或下载后再发送。`;
+            shareGeneratedPdfButton.hidden = typeof navigator.share !== 'function';
+            pdfReadyPanel.hidden = false;
+            window.dispatchEvent(new CustomEvent('service-report-pdf-ready', {
+              cancelable: true,
+              detail: { fileName, pdfUrl, bytes: blob.size }
+            }));
+          }
+          return generated;
+        } catch (error) {
+          locationStatus.textContent = `PDF 生成失败：${error?.message || '请重新打开应用后再试。'}`;
+          console.error(error);
+          return null;
+        } finally {
+          document.body.classList.remove('pdf-rendering');
+          exportButton.disabled = false;
+          exportButton.removeAttribute('aria-busy');
+          document.title = '售后服务工作时间表/报告 · PWA';
+        }
+      }
+
+      document.getElementById('exportPdf').addEventListener('click', () => {
+        closePanels();
+        closeSupplierSuggestions();
+        if (!signaturePadModal.hidden) closeSignaturePad();
+        if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+        saveLocalState();
+        if (isMobileLayout()) {
+          startSignatureReviewFlow();
+          return;
+        }
+        const firstDate = document.querySelector('.linked-date')?.value || isoDate(new Date());
+        document.title = `售后服务工作时间表-${firstDate}`;
+        locationStatus.textContent = '正在打开打印窗口：请选择“另存为 PDF”、A4、100% 缩放，并关闭页眉和页脚。';
+        window.print();
+      });
+
+      window.addEventListener('afterprint', () => {
+        document.title = '售后服务工作时间表/报告 · PWA';
+        locationStatus.textContent = 'PDF 导出完成或已取消。地址与表格内容仍保留在当前页面。';
+      });
+
+      window.addEventListener('pagehide', () => {
+        rememberCompanyHistory(companyField.value, addressField.value);
+        saveLocalState();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') saveLocalState();
+      });
+      window.addEventListener('pageshow', event => {
+        if (!event.persisted) return;
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (!stored) return;
+        try {
+          applyLocalState(JSON.parse(stored));
+          syncMobileControlsFromReport();
+          locationStatus.textContent = '已恢复返回 PDF 前保存的报告数据。';
+        } catch (error) {
+          console.warn('Back-forward report restore failed', error);
+        }
+      });
+
+      updateBasePdfMeta();
+      restoreLocalState();
+      refreshCompanySuggestionDatalist();
+      renderMobileEditor();
+
+      const isCodespacesDev = location.hostname.endsWith('.app.github.dev');
+      const APP_BUILD = 'COLLEAGUE-1';
+      const APP_BUILD_KEY = 'service-report-colleague-app-build';
+
+      async function refreshAppCacheForNewBuild() {
+        if (location.protocol === 'file:' || isCodespacesDev) return false;
+        if (localStorage.getItem(APP_BUILD_KEY) === APP_BUILD) return false;
+        localStorage.setItem(APP_BUILD_KEY, APP_BUILD);
+        try {
+          if ('caches' in window) {
+            const cacheNames = await caches.keys();
+            await Promise.all(cacheNames.map(name => caches.delete(name)));
+          }
+          if ('serviceWorker' in navigator) {
+            const registrations = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(registrations.map(registration => registration.unregister()));
+          }
+        } catch (error) {
+          console.warn('Build cache refresh failed', error);
+        }
+        const url = new URL(location.href);
+        url.searchParams.set('build', APP_BUILD);
+        location.replace(url.href);
+        return true;
+      }
+
+      refreshAppCacheForNewBuild().then(reloading => {
+        if (reloading) return;
+
+      if (isCodespacesDev) {
+        window.addEventListener('load', async () => {
+          if ('serviceWorker' in navigator) {
+            const registrations = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(registrations.map(reg => reg.unregister()));
+          }
+
+          if ('caches' in window) {
+            const cacheNames = await caches.keys();
+            await Promise.all(cacheNames.map(name => caches.delete(name)));
+          }
+
+          offlineBadge.textContent = 'DEV · CACHE OFF';
+          locationStatus.textContent =
+            'Codespaces 开发模式：缓存已关闭，修改代码后刷新即可看到最新效果。';
+        });
+      } else if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./service-worker.js?v=1', { updateViaCache: 'none' })
+            .then(() => navigator.serviceWorker.ready)
+            .then(() => { offlineBadge.textContent = 'GITHUB · HTTPS · OFFLINE READY · C1'; })
+            .catch(() => {
+              offlineBadge.textContent = 'GITHUB · HTTPS · CACHE ERROR · C1';
+              locationStatus.textContent = '离线缓存暂未启用；报告填写和签字功能仍可正常使用。';
+            });
+        });
+      }
+      });
+    })();
+  </script>
+</body>
+</html>
