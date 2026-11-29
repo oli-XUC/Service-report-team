@@ -1591,13 +1591,7 @@
             <tr class="r6">
               <td class="center inline-label">工程师 Engineer</td>
               <td class="field-cell" colspan="2"><input class="field" name="engineer_1" list="engineerOptions" aria-label="工程师一" autocomplete="off">
-                <datalist id="engineerOptions">
-                  <option value="Oliver Chen"></option><option value="Yun Pan"></option><option value="Tom Tang"></option>
-                  <option value="Denise Jiang"></option><option value="Cala Zhang"></option><option value="Neke Zhou"></option>
-                  <option value="Richard Shi"></option><option value="Bob Zhao"></option><option value="Leo Zhu"></option>
-                  <option value="Vic Shi"></option><option value="Ethan Xu"></option><option value="Lance Zhu"></option>
-                  <option value="John Wang"></option><option value="Sunny Yang"></option><option value="Flank Zhang"></option>
-                </datalist>
+                <datalist id="engineerOptions"></datalist>
               </td>
               <td class="center inline-label" colspan="2">工程师 Engineer</td>
               <td class="field-cell" colspan="2"><input class="field" name="engineer_2" list="engineerOptions" aria-label="工程师二" autocomplete="off"></td>
@@ -3920,7 +3914,7 @@
       renderMobileEditor();
 
       const isCodespacesDev = location.hostname.endsWith('.app.github.dev');
-      const APP_BUILD = 'COLLEAGUE-3';
+      const APP_BUILD = 'COLLEAGUE-4';
       const APP_BUILD_KEY = 'service-report-colleague-app-build';
 
       async function refreshAppCacheForNewBuild() {
@@ -3971,7 +3965,7 @@
         });
       } else if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./service-worker.js?v=3', { updateViaCache: 'none' })
+          navigator.serviceWorker.register('./service-worker.js?v=4', { updateViaCache: 'none' })
             .then(() => navigator.serviceWorker.ready)
             .then(() => { offlineBadge.textContent = 'GITHUB · HTTPS · OFFLINE READY · C1'; })
             .catch(() => {
